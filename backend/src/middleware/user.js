@@ -3,31 +3,21 @@ import { verifyPassword } from "../utils/hashPasswords.js";
 import { throwCreateError } from "../utils/response.js";
 
 export const verifyUser = async (req, res, next) => {
-  const { id, emailAddress } = req.user;
+  const { userId, emailAddress } = req.user;
 
-  const user = await fetchUserByEmail(emailAddress);
+  let dbUser;
 
-  if (!user) {
-    createUserRecord({
+  dbUser = await fetchUserByEmail(emailAddress);
+
+  if (!dbUser) {
+    dbUser = await createUserRecord({
       email: emailAddress,
-      hashedPassword: "from clerk",
+      user_id: userId,
       role: "user",
     });
-
-    req.user = user;
-
-    next();
-
-    return;
   }
 
-  // if (!(await verifyPassword("sijisjisjij", user.password))) {
-  //   throwCreateError("Unauthorized", 401);
-  // }
-
-  // if this is from clerk google dont check password
-
-  req.user = user;
+  req.dbUser = dbUser;
 
   next();
 };

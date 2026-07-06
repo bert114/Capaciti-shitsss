@@ -75,17 +75,20 @@ export const loginUsersasasasa = async (req, res) => {
 };
 
 export const loginUser = catchAsync(async (req, res, next) => {
-  return;
-  const user = req.user;
-  const { email, password } = req.user;
+  const { user_id, emailAddress } = req.dbUser;
 
-  const sessionToken = await generateAccessToken(user);
+  console.log(req.dbUser);
+
+  const sessionToken = await generateAccessToken({
+    user_id,
+    email: emailAddress,
+  });
 
   const test2 = convertToken(sessionToken);
 
   const test = await saveToken({
     token: sessionToken,
-    user,
+    user_id,
     expiredAt: test2.exp,
   });
 
@@ -93,7 +96,7 @@ export const loginUser = catchAsync(async (req, res, next) => {
     res,
     statusCode: 200,
     message: "User valid and save to db sessions",
-    data: { token: test, user },
+    data: { token: sessionToken },
   });
 });
 

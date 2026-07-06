@@ -26,14 +26,16 @@ const deleteUserSession = async (id) => {
   return result.rows[0] || null;
 };
 
-const saveToken = async ({ token, user, expiredAt }) => {
+const saveToken = async ({ token, user_id, expiredAt }) => {
   const insertUserQuery = `
-    INSERT INTO sessions (user_id,token, expires_at)
+    INSERT INTO sessions (user_id, token, expires_at)
     VALUES ($1,$2,$3)
     RETURNING *;
     `;
 
-  const values = [user.id, token, expiredAt];
+  console.log(user_id);
+
+  const values = [user_id, token, expiredAt];
 
   const { rows } = await query(insertUserQuery, values);
   return rows[0];

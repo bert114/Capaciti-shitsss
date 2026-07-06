@@ -4,9 +4,8 @@ export const injectUser = async (req, res, next) => {
   const authData = await req.auth(req);
   const user = await clerkClient.users.getUser(authData.userId);
 
+  const { userId, sessionId } = authData;
   const { lastName, emailAddress, id } = user.externalAccounts[0];
-
-  const userId = authData.userId;
 
   if (!userId) {
     console.log(" No userId found in req.auth");
@@ -21,7 +20,7 @@ export const injectUser = async (req, res, next) => {
   }
 
   req.user = {
-    id,
+    userId,
     emailAddress,
     lastName,
   };

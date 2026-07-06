@@ -5,12 +5,10 @@ import { throwCreateError } from "./response.js";
 import { getUserRoleById } from "../services/user.js";
 configDotenv();
 
-function generateAccessToken(user) {
-  return jwt.sign(
-    { userId: user.id, email: user.email },
-    process.env.ACCESS_TOKEN_SECRET,
-    { expiresIn: "1h" },
-  );
+function generateAccessToken({ user_id, email }) {
+  return jwt.sign({ user_id, email }, process.env.ACCESS_TOKEN_SECRET, {
+    expiresIn: "1h",
+  });
 }
 
 function generateRefreshToken(user) {
