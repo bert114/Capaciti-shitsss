@@ -4,10 +4,7 @@ export const injectUser = async (req, res, next) => {
   const authData = await req.auth(req);
   const user = await clerkClient.users.getUser(authData.userId);
 
-  const { userId, sessionId } = authData;
-  const { lastName, emailAddress, id } = user.externalAccounts[0];
-
-  if (!userId) {
+  if (!user) {
     console.log(" No userId found in req.auth");
     return res.status(401).json({
       error: "Unauthorized",

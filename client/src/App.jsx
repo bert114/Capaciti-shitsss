@@ -13,10 +13,15 @@ import TestLang from "./components/battery-tracker/T.jsx";
 import { BatteryTrackerDashboard } from "./pages/Dashboard.jsx";
 import { useEffect } from "react";
 import axios from "axios";
+import { useState } from "react";
+import { useUserStore } from "./store/user.store.js";
+import LogForm from "./components/LogForm.jsx";
 
 function App() {
   const { isSignedIn, isLoaded, user } = useUser();
   const { getToken } = useAuth();
+  const { setUserToken } = useUserStore();
+  const [token, setToken] = useState();
 
   useEffect(() => {
     // Only run the logic if the user is successfully signed in
@@ -27,9 +32,11 @@ function App() {
         // 2. Fetch the JWT token from Clerk
         const token = await getToken();
 
+        setToken(token);
+
         // 3. Send the POST request to your backend with the Bearer token
         const response = await axios.post(
-          "http://localhost:3000/api/user/login",
+          "http://localhost:3000/api/v1/auth/sync",
           {},
           {
             headers: {
@@ -47,8 +54,17 @@ function App() {
     registerUserIfNeeded();
   }, [isSignedIn, getToken]);
 
+  useEffect(() => {
+    if (!token) return;
+
+    setUserToken(token);
+  }, [token]);
+
   return isLoaded && isSignedIn ? (
-    <UserButton />
+    <>
+      <UserButton />
+      <LogForm />
+    </>
   ) : (
     <SignInButton mode="modal" />
   );

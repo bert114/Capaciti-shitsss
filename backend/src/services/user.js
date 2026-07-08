@@ -13,23 +13,22 @@ import { query } from "../config/db.js";
  * @param {string} userDetails.role - The user's role (e.g., 'user', 'admin').
  * @returns {Promise<Object>} The newly created user record (excluding password is recommended in actual usage).
  */
-export const createUserRecord = async ({ email, user_id, role }) => {
+export const createUserRecord = async (user) => {
+  const { email, clerkId } = user;
   const insertUserQuery = `
     INSERT INTO users (user_id, email, role)
     VALUES ($1, $2, $3)
     RETURNING id, email, role;
   `;
 
-  const values = [user_id, email.trim().toLowerCase(), role];
+  const values = [clerkId, email, "user"];
 
   const { rows } = await query(insertUserQuery, values);
   return rows[0];
 };
 
-export const isEmailRegistered = async (email) => {
-  if (!email || typeof email !== "string") {
-    return false;
-  }
+export const isEmailRegistered = async (user) => {
+  const { email } = user;
 
   const checkEmailQuery = `
   SELECT EXISTS (
