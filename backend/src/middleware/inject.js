@@ -2,6 +2,7 @@ import { clerkClient } from "@clerk/express";
 
 export const injectUser = async (req, res, next) => {
   const authData = await req.auth(req);
+
   const user = await clerkClient.users.getUser(authData.userId);
 
   if (!user) {

@@ -16,12 +16,14 @@ import axios from "axios";
 import { useState } from "react";
 import { useUserStore } from "./store/user.store.js";
 import LogForm from "./components/LogForm.jsx";
+import { useLogStore } from "./store/userLogStore.js";
 
 function App() {
   const { isSignedIn, isLoaded, user } = useUser();
   const { getToken } = useAuth();
   const { setUserToken } = useUserStore();
   const [token, setToken] = useState();
+  const { error } = useLogStore();
 
   useEffect(() => {
     // Only run the logic if the user is successfully signed in
@@ -60,9 +62,14 @@ function App() {
     setUserToken(token);
   }, [token]);
 
+  useEffect(() => {
+    console.log(error);
+  }, [error]);
+
   return isLoaded && isSignedIn ? (
     <>
       <UserButton />
+      <div className="error">{error}</div>
       <LogForm />
     </>
   ) : (

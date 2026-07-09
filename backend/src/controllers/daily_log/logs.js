@@ -10,7 +10,8 @@ import {
 // @desc    Create a new log entry
 // @route   POST /api/logs
 export const createLog = catchAsync(async (req, res, next) => {
-  const newLog = await createLogService(req.body);
+  const { clerkId } = req.user;
+  const newLog = await createLogService(clerkId, req.body);
 
   return res.status(201).json({
     success: true,
@@ -26,7 +27,7 @@ export const getAllLogs = catchAsync(async (req, res, next) => {
   return res.status(200).json({
     success: true,
     count,
-    data: rows,
+    logs: rows,
   });
 });
 

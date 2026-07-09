@@ -14,6 +14,7 @@ const handleAsyncAction = async (set, apiCallback) => {
 
     console.log(data);
   } catch (error) {
+    console.log(error.response);
     set({ error: getErrorMessage(error) });
   } finally {
     set({ isLoading: false });

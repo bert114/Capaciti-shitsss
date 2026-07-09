@@ -1,12 +1,15 @@
 import { create } from "zustand";
 import apiClient from "../api/axiosClient.js";
 import handleAsyncAction from "../utils/asyncFunction.js";
+import { getLogs, insertLogs } from "../services/logs.js";
 
 const getErrorMessage = (error) =>
-  error.response?.data?.message || error.message || "An error occurred";
+  error.response.data.error || error.message || "An error occurred";
 
 export const useLogStore = create((set) => ({
-  logs: {},
+  log: {},
+
+  logs: [],
   currentLog: null,
   isLoading: false,
   error: null,
@@ -15,15 +18,27 @@ export const useLogStore = create((set) => ({
   clearError: () => set({ error: null }),
 
   fetchLogs: async () => {
-    await handleAsyncAction(set, insertLogs(get().logs));
+    try {
+      const logs = await getLogs();
+
+      set({ logs });
+
+      console.log(logs);
+    } catch (error) {
+      const message = error.response.message || error.message;
+      console.log(message);
+    }
   },
 
   createLog: async (logData) => {
     set({ isLoading: true, error: null });
     try {
-      const { data } = await apiClient.post("/user/logs", logData);
-      set({ logs: data, isLoading: false });
+      const log = await insertLogs(logData);
+
+      console.log("data", log.data);
+      set({ log: log.data, isLoading: false });
     } catch (error) {
+      console.log(error.response.data.error);
       set({ error: getErrorMessage(error), isLoading: false });
     }
   },

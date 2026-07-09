@@ -20,6 +20,8 @@ const logInternalError = (err, req) => {
 const buildErrorResponseBody = (err) => {
   const isDevelopment = process.env.NODE_ENV === "development";
 
+  console.log(err.message);
+
   return {
     success: false,
     status: err.statusCode || 500,

@@ -1,16 +1,17 @@
 import { query } from "../config/db.js";
 
-export const createLogService = async ({
-  custom_name,
-  duration_minutes,
-  drain_score,
-}) => {
+export const createLogService = async (userId, obj) => {
+  const { relationship_category, drain_score, duration_minutes, custom_name } =
+    obj;
+
   const text = `
-    INSERT INTO logs (custom_name, duration_minutes, drain_score)
-    VALUES ($1, $2, $3)
+    INSERT INTO interaction_log (user_id, relationship_category, custom_name, duration_minutes, drain_score)
+    VALUES ($1, $2, $3, $4, $5)
     RETURNING *;
   `;
   const result = await query(text, [
+    userId,
+    relationship_category,
     custom_name,
     duration_minutes,
     drain_score,
@@ -19,7 +20,7 @@ export const createLogService = async ({
 };
 
 export const getAllLogsService = async () => {
-  const text = "SELECT * FROM logs ORDER BY created_at DESC;";
+  const text = "SELECT * FROM interaction_log";
   const result = await query(text);
   return {
     rows: result.rows,

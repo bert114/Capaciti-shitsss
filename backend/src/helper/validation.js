@@ -1,5 +1,5 @@
 const VALIDATION_SCHEMA = {
-  categories: ["Work", "Family", "Friends", "Partner"],
+  categories: ["work", "family", "friends", "partner"],
   score: { min: -5, max: 5 },
 };
 
@@ -17,6 +17,7 @@ const isInRange = (value, min, max) => value >= min && value <= max;
 export { isValidCategory, isValidInteger, isValidString, isInRange };
 
 export const validateAndClean = ({
+  res,
   relationship_category,
   custom_name,
   duration_minutes,
@@ -56,7 +57,7 @@ export const validateAndClean = ({
   }
 
   return {
-    relationshipCategory,
+    relationshipCategory: relationship_category,
     customName: custom_name.trim(),
     durationMinutes: normalizedDuration,
     drainScore: normalizedScore,
