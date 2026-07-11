@@ -8,9 +8,6 @@ import {
   useUser,
 } from "@clerk/clerk-react";
 import "./App.css";
-import { BatteryStatusCard } from "./components/battery-tracker/BatteryStatusCard.jsx";
-import TestLang from "./components/battery-tracker/T.jsx";
-import { BatteryTrackerDashboard } from "./pages/Dashboard.jsx";
 import { useEffect } from "react";
 import axios from "axios";
 import { useState } from "react";

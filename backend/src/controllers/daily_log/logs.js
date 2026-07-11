@@ -53,6 +53,8 @@ export const getLogById = catchAsync(async (req, res, next) => {
 export const updateLog = catchAsync(async (req, res, next) => {
   const updatedLog = await updateLogService(req.params.id, req.body);
 
+  console.log("updated log", updateLog);
+
   if (!updatedLog) {
     return res
       .status(404)
@@ -68,6 +70,8 @@ export const updateLog = catchAsync(async (req, res, next) => {
 // @desc    Delete a log entry
 // @route   DELETE /api/logs/:id
 export const deleteLog = catchAsync(async (req, res, next) => {
+  console.log("deleting......");
+
   const isDeleted = await deleteLogService(req.params.id);
 
   if (!isDeleted) {

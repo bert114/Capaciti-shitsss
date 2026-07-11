@@ -34,27 +34,32 @@ export const getLogByIdService = async (id) => {
   return result.rows[0] || null;
 };
 
-export const updateLogService = async (
-  id,
-  { custom_name, duration_minutes, drain_score },
-) => {
+export const updateLogService = async (id, obj) => {
+  console.log(id);
+  const { relationship_category, drain_score, duration_minutes, custom_name } =
+    obj;
+
   const text = `
-    UPDATE logs 
-    SET custom_name = $1, duration_minutes = $2, drain_score = $3, updated_at = CURRENT_TIMESTAMP
-    WHERE id = $4
+    UPDATE interaction_log 
+    SET relationship_category = $1 ,drain_score = $2, duration_minutes = $3, custom_name = $4
+    WHERE id = $5
     RETURNING *;
   `;
+
   const result = await query(text, [
-    custom_name,
-    duration_minutes,
+    relationship_category,
     drain_score,
+    duration_minutes,
+    custom_name,
     id,
   ]);
+
+  console.log("resule", result.rows[0]);
   return result.rows[0] || null;
 };
 
 export const deleteLogService = async (id) => {
-  const text = "DELETE FROM logs WHERE id = $1 RETURNING *;";
+  const text = "DELETE FROM interaction_log WHERE id = $1 RETURNING *;";
   const result = await query(text, [id]);
   return result.rowCount > 0;
 };

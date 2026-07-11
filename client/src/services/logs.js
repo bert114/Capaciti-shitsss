@@ -1,8 +1,8 @@
 import apiClient from "../api/axiosClient.js";
 
 async function insertLogs(logs) {
-  const data = await apiClient.post("/api/logs", { ...logs });
-  return data;
+  const res = await apiClient.post("/api/logs", { ...logs });
+  return res.data.data;
 }
 
 async function getLogs(logs) {
@@ -14,4 +14,10 @@ async function getLogs(logs) {
   }
 }
 
-export { insertLogs, getLogs };
+async function updateLogs(path, logs) {
+  const res = await apiClient.put(path, logs);
+
+  return res.data.data;
+}
+
+export { insertLogs, getLogs, updateLogs };
