@@ -1,27 +1,25 @@
 import { clerkClient } from "@clerk/express";
+import { getUserAccount } from "../utils/clerk.js";
 
 export const injectUser = async (req, res, next) => {
-  const authData = await req.auth(req);
+  try {
+    const auth = await req.auth(req);
 
-  const user = await clerkClient.users.getUser(authData.userId);
+    if (!auth || !auth.userId) {
+      return res
+        .status(401)
+        .json({ error: "Unauthorized: No active Clerk session found." });
+    }
 
-  if (!user) {
-    console.log(" No userId found in req.auth");
-    return res.status(401).json({
-      error: "Unauthorized",
-      debug: {
-        hasAuth: !!req.auth,
-        authKeys: req.auth ? Object.keys(req.auth) : [],
-        hasAuthHeader: !!req.headers.authorization,
-      },
-    });
+    const userAccountFromClerk = await getUserAccount({ userId: auth.userId });
+
+    console.log(userAccountFromClerk);
+
+    req.user = userAccountFromClerk;
+
+    next();
+  } catch (error) {
+    console.log(error.message);
+    process.exit(1);
   }
-
-  req.user = {
-    userId,
-    emailAddress,
-    lastName,
-  };
-
-  next();
 };

@@ -1,77 +1,63 @@
+import React from "react";
 import {
-  RedirectToSignUp,
+  SignedIn,
+  SignedOut,
   SignInButton,
+  SignUpButton,
   useAuth,
-  UserAvatar,
   UserButton,
-  UserProfile,
   useUser,
 } from "@clerk/clerk-react";
-import "./App.css";
-import { useEffect } from "react";
-import axios from "axios";
-import { useState } from "react";
-import { useUserStore } from "./store/user.store.js";
-import LogForm from "./components/LogForm.jsx";
-import { useLogStore } from "./store/userLogStore.js";
+import BatteryStatus from "./components/BatteryStatus.jsx";
+import AppHeader from "./components/header/Header.jsx";
+import LoadingSpinner from "./components/mini/LoadingSpinner.jsx";
+import SyncGateway from "./components/SyncGateway.jsx";
+import InteractionTracker from "./components/InteractionTracker.jsx";
+import ToastNotification from "./components/ToastNotification.jsx";
 
-function App() {
-  const { isSignedIn, isLoaded, user } = useUser();
-  const { getToken } = useAuth();
-  const { setUserToken } = useUserStore();
-  const [token, setToken] = useState();
-  const { error } = useLogStore();
+/**
+ * Clean UI Header to handle authentication status displays.
+ */
 
-  useEffect(() => {
-    // Only run the logic if the user is successfully signed in
-    if (!isSignedIn) return;
+export default function App() {
+  const { isLoaded } = useAuth();
 
-    const registerUserIfNeeded = async () => {
-      try {
-        // 2. Fetch the JWT token from Clerk
-        const token = await getToken();
+  if (!isLoaded) {
+    return (
+      <div className="loading-fullscreen">
+        <LoadingSpinner />
+      </div>
+    );
+  }
 
-        setToken(token);
+  return (
+    <div className="app-container">
+      <ToastNotification />
+      <AppHeader />
 
-        // 3. Send the POST request to your backend with the Bearer token
-        const response = await axios.post(
-          "http://localhost:3000/api/v1/auth/sync",
-          {},
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          },
-        );
+      <main className="app-main">
+        {/* Render application core layout under wrapper states */}
+        <SignedIn>
+          <SyncGateway>
+            <div className="dashboard-grid">
+              <BatteryStatus />
+              <InteractionTracker />
+            </div>
+          </SyncGateway>
+        </SignedIn>
 
-        console.log("Registration check complete:", response.data);
-      } catch (error) {
-        console.error("Error registering user:", error);
-      }
-    };
-
-    registerUserIfNeeded();
-  }, [isSignedIn, getToken]);
-
-  useEffect(() => {
-    if (!token) return;
-
-    setUserToken(token);
-  }, [token]);
-
-  useEffect(() => {
-    console.log(error);
-  }, [error]);
-
-  return isLoaded && isSignedIn ? (
-    <>
-      <UserButton />
-      <div className="error">{error}</div>
-      <LogForm />
-    </>
-  ) : (
-    <SignInButton mode="modal" />
+        <SignedOut>
+          <div className="auth-fallback">
+            <h2>
+              Please log in or register to access your core balance status.
+            </h2>
+            <p>
+              Your data stays completely isolated and encrypted securely via
+              standard token schemas.
+            </p>
+          </div>
+        </SignedOut>
+      </main>
+    </div>
   );
 }
-
-export default App;

@@ -16,6 +16,16 @@ export const sendSuccess = ({
   return res.status(statusCode).json(responsePayload);
 };
 
+export const sendError = ({ res, statusCode = 500, message = null }) => {
+  const responsePayload = {
+    statusCode,
+    success: false,
+    message,
+  };
+
+  return res.status(statusCode).json(responsePayload);
+};
+
 export const throwCreateError = (message, statusCode) => {
   const error = new Error(message);
   error.statusCode = statusCode;

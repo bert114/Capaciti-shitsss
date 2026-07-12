@@ -1,18 +1,26 @@
+import { query } from "../config/db.js";
 import { createUserRecord, isEmailRegistered } from "../services/user.js";
 import catchAsync from "../utils/asyncFunction.js";
 import { sendSuccess, throwCreateError } from "../utils/response.js";
 
-export const handleSyncWebhook = catchAsync(async (req, res) => {
-  const user = req.user;
+export const ensureUserSynced = async (req, res, next) => {
+  try {
+    const { clerkId, email } = req.body;
 
-  const valid = await isEmailRegistered(user);
+    await query(
+      `
+      INSERT INTO users (clerk_id, email, updated_at)
+      VALUES ($1, $2, NOW())
+      ON CONFLICT (clerk_id) DO UPDATE SET updated_at = NOW();
+    `,
+      [clerkId, email],
+    );
 
-  if (valid) {
-    sendSuccess({ res, message: "user is good", statusCode: 200 });
-    return;
+    return res.status(200).json("succ");
+  } catch (error) {
+    console.log(error.message);
+    res
+      .status(500)
+      .json({ error: "Failed to automatically sync user profile" });
   }
-
-  const newUser = await createUserRecord(user);
-
-  sendSuccess({ res, message: "null", data: { user }, statusCode: 201 });
-});
+};

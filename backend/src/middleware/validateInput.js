@@ -1,4 +1,5 @@
 import { validateAndClean } from "../helper/validation.js";
+import { sendError, sendSuccess } from "../utils/response.js";
 
 const VALIDATION_SCHEMA = {
   categories: ["work", "family", "friends", "partner"],
@@ -29,3 +30,25 @@ export const validateLogInput = (req, res, next) => {
 
   next();
 };
+
+export function validateEnergyInsert(req, res, next) {
+  const { current_battery, mood_score } = req.body;
+
+  if (
+    current_battery === undefined ||
+    current_battery === null ||
+    current_battery === "" ||
+    mood_score === undefined ||
+    mood_score === null ||
+    mood_score === ""
+  ) {
+    return sendError({
+      res,
+      statusCode: 400,
+      message:
+        "Validation Error: 'current_battery' and 'mood_score' are required and cannot be empty.",
+    });
+  }
+
+  next();
+}

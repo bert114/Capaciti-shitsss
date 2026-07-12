@@ -9,6 +9,8 @@ import adminRoute from "./src/routes/adminRoute.js";
 import { testConnection } from "./src/config/db.js";
 import { verigySigniture } from "./src/middleware/verifySigniture.js";
 import logRoute from "./src/routes/logs.route.js";
+import dashboardRoute from "./src/routes/dashboardRoute.js";
+import interactionRoute from "./src/routes/interaction.route.js";
 
 dotenv.config();
 
@@ -18,6 +20,7 @@ const PORT = process.env.PORT || 3000;
 //await testConnection();
 
 // 1. Global Middleware
+app.use(express.json()); // Parses incoming JSON requests
 app.use(
   cors({
     origin: "http://localhost:5173",
@@ -27,12 +30,15 @@ app.use(
   }),
 );
 
-app.use(express.json()); // Parses incoming JSON requests
 app.use(clerkMiddleware()); // Globally hooks Clerk authentication into req.auth
-app.use(verigySigniture);
 
-app.use("/api/v1/auth/sync", userRoute);
-app.use("/api/logs", logRoute);
+// base http://localhost:3000/api/v1/
+const BASE_URL = "/api/v1";
+
+app.use(`${BASE_URL}/auth/sync`, userRoute);
+app.use(`${BASE_URL}/logs/energy`, logRoute);
+app.use(`${BASE_URL}/analytics/dashboard`, dashboardRoute);
+app.use(`${BASE_URL}/interactions`, interactionRoute);
 
 app.use(globalErrorHandler);
 

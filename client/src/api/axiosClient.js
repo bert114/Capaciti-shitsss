@@ -2,7 +2,7 @@ import axios from "axios";
 import { useUserStore } from "../store/user.store.js";
 
 const apiClient = axios.create({
-  baseURL: "http://localhost:3000",
+  baseURL: "http://localhost:3000/api/v1/",
 });
 
 apiClient.interceptors.request.use(
