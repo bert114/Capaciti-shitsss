@@ -26,3 +26,9 @@ CREATE TABLE social_interactions (
     custom_name VARCHAR(100) NULL,
     drain_score INT CHECK (drain_score BETWEEN -5 AND 5)
 );
+
+
+
+
+
+get battery, SOCIAL INTRACTION, Mood display, 

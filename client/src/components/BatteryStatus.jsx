@@ -1,6 +1,7 @@
 import React from "react";
 import { Heart, ShieldCheck } from "lucide-react";
 import { useEnergyStore } from "../store/useEnergyStore.js";
+import useDashboardStore from "../store/useDashboardStore.js";
 
 // --- SUB-COMPONENTS ---
 
@@ -35,7 +36,7 @@ const MetricBadge = ({ icon: Icon, modifierClass, label, value }) => (
 
 // --- MAIN COMPONENT ---
 export default function BatteryStatus() {
-  const battery = useEnergyStore((state) => state.battery);
+  const battery = useDashboardStore((state) => state.battery);
   const mood = useEnergyStore((state) => state.mood);
   const burnoutRisk = useEnergyStore((state) => state.burnoutRisk);
 

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useAuth } from "@clerk/clerk-react";
 import { useLogStore } from "../store/userLog22.js";
+import { useUi } from "../store/uiStore.js";
 
 export function useLogForm() {
   const { getToken } = useAuth();
@@ -12,6 +13,9 @@ export function useLogForm() {
   const saveBaseline = useLogStore((state) => state.saveBaseline);
   const addInteraction = useLogStore((state) => state.addInteraction);
   const deleteInteraction = useLogStore((state) => state.deleteInteraction);
+  const isLoading = useLogStore((state) => state.isLoading);
+
+  const showMessage = useUi((state) => state.showToast);
 
   // --- LOCAL TRANSITIONAL FORM STATES ---
   const [batteryInput, setBatteryInput] = useState(50);
@@ -21,6 +25,7 @@ export function useLogForm() {
   const [customName, setCustomName] = useState("");
   const [duration, setDuration] = useState("");
   const [drainScore, setDrainScore] = useState(0);
+  const [logState, setLogState] = useState(null);
 
   // Fetch data on initial mount
   useEffect(() => {
@@ -39,15 +44,19 @@ export function useLogForm() {
 
   const handleSaveBaseline = async (e) => {
     e.preventDefault();
+
     const payload = {
       current_battery: batteryInput,
       mood_score: moodInput,
     };
 
     const result = await saveBaseline(getToken, payload);
-    if (result.success) {
-      alert("Daily overview updated!");
+    if (!result.success) {
+      showMessage(result.error.message, "error");
+      return;
     }
+
+    showMessage("Daily overview updated!");
   };
 
   const handleAddInteraction = async (e) => {
@@ -99,5 +108,6 @@ export function useLogForm() {
     handleSaveBaseline,
     handleAddInteraction,
     handleDeleteInteraction,
+    isLoading,
   };
 }

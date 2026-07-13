@@ -1152,3 +1152,13 @@ body {
 .toast-viewport-container .card {
   pointer-events: auto;
 }
+
+button:disabled,
+button[disabled] {
+  background-color: #e5e7eb; /* Light gray */
+  color: #9ca3af; /* Muted gray text */
+  cursor: not-allowed; /* Changes cursor to a circle with a slash */
+  box-shadow: none; /* Removes depth */
+  transform: none; /* Prevents active click translations */
+  opacity: 0.7;
+}

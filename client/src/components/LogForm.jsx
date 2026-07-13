@@ -2,13 +2,6 @@ import React, { useState, useEffect, useMemo } from "react";
 import { useLogStore } from "../store/userLogStore.js";
 import LogList from "./logs/LogList.jsx";
 
-const INITIAL_FORM_STATE = {
-  relationship_category: "",
-  custom_name: "",
-  duration_minutes: "",
-  drain_score: 0, // 0 is perfectly neutral
-};
-
 export const LogForm = () => {
   // Assuming 'logs' is available in your store to extract unique past names for auto-suggest
   const {

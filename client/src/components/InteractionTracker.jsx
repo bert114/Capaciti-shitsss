@@ -1,81 +1,51 @@
 import React, { useEffect, useState } from "react";
 import { Plus, Trash2, X } from "lucide-react";
 import { useLogForm } from "../hooks/useLogForm.jsx";
+import useDashboardStore from "../store/useDashboardStore.js";
+import useDashboard from "../hooks/useDashboard.jsx";
+import useInteractionTracker from "../hooks/useInteractionTracker.jsx";
 
 export default function InteractionTracker() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
   const {
-    energyLog,
-    interactions,
+    batteryOptions,
+    batter,
+    moodOptions,
+    isModalOpen,
+    durationPresets,
+    isCurrentlyCharge,
+    activeIntensityValue,
+    categoryOptions,
+    setIsModalOpen,
+    handleImpactDirectionToggle,
+    handleIntensityChange,
+    interceptFormSubmit,
+  } = useInteractionTracker();
+  const { battery } = useDashboard();
+  const {
     batteryInput,
     moodInput,
-    category,
-    customName,
+    energyLog,
+    interactions,
     duration,
-    drainScore,
-    setBatteryInput,
+    customName,
+    category,
     setMoodInput,
+    handleSaveBaseline,
+    handleDeleteInteraction,
+    handleAddInteraction,
+    setBatteryInput,
     setCategory,
     setCustomName,
     setDuration,
-    setDrainScore,
-    handleSaveBaseline,
-    handleAddInteraction,
-    handleDeleteInteraction,
+    isLoading,
   } = useLogForm();
-
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === "Escape") setIsModalOpen(false);
-    };
-    if (isModalOpen) window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isModalOpen]);
-
-  // Mapping configurations for step values
-  const batteryOptions = [25, 50, 75, 100];
-  const moodOptions = [
-    { value: 2, label: "Very Low" },
-    { value: 4, label: "Low" },
-    { value: 6, label: "Balanced" },
-    { value: 8, label: "Good" },
-    { value: 10, label: "Vibrant" },
-  ];
-  const categoryOptions = [
-    "Work",
-    "Family",
-    "Friends",
-    "Romantic",
-    "Public/Strangers",
-  ];
-  const durationPresets = [15, 30, 60, 120];
-
-  // Derive binary layout state from current unified underlying drain score
-  const isCurrentlyCharge = drainScore >= 0;
-  const activeIntensityValue = Math.abs(drainScore) || 1;
-
-  const handleImpactDirectionToggle = (direction) => {
-    if (direction === "drain") {
-      setDrainScore(-activeIntensityValue);
-    } else {
-      setDrainScore(activeIntensityValue);
-    }
-  };
-
-  const handleIntensityChange = (level) => {
-    setDrainScore(isCurrentlyCharge ? level : -level);
-  };
-
-  const interceptFormSubmit = (e) => {
-    handleAddInteraction(e);
-    setIsModalOpen(false); // Cleanly close the modal automatically on a successful log entry
-  };
 
   return (
     <div className="tracker-dashboard">
       {/* LEFT COLUMN PANEL: BASELINE CONFIGS */}
       <div className="tracker-dashboard__sidebar">
         <section className="tracker-section">
+          <h1>{battery}"dnduhduhdu"</h1>
           <h3 className="tracker-section__title">Today's Baseline Metric</h3>
           <form onSubmit={handleSaveBaseline} className="tracker-form">
             <div className="tracker-form__group">
@@ -85,7 +55,7 @@ export default function InteractionTracker() {
                   <button
                     key={pct}
                     type="button"
-                    className={`tile-btn ${batteryInput === pct ? "tile-btn--active" : ""}`}
+                    className={`tile-btn ${batteryInput === battery ? "tile-btn--active" : ""}`}
                     onClick={() => setBatteryInput(pct)}
                   >
                     {pct}%
@@ -110,7 +80,11 @@ export default function InteractionTracker() {
               </div>
             </div>
 
-            <button type="submit" className="submit-action-btn">
+            <button
+              type="submit"
+              className="submit-action-btn"
+              disabled={isLoading}
+            >
               {energyLog ? "Update Daily Log" : "Create Daily Log"}
             </button>
           </form>

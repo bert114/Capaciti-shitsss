@@ -1,7 +1,8 @@
-import React from "react";
+import React, { useEffect } from "react";
 import {
   SignedIn,
   SignedOut,
+  SignIn,
   SignInButton,
   SignUpButton,
   useAuth,
@@ -14,13 +15,22 @@ import LoadingSpinner from "./components/mini/LoadingSpinner.jsx";
 import SyncGateway from "./components/SyncGateway.jsx";
 import InteractionTracker from "./components/InteractionTracker.jsx";
 import ToastNotification from "./components/ToastNotification.jsx";
+import Dashboard from "./components/Dashboard.jsx";
+import useDashboard from "./hooks/useDashboard.jsx";
 
 /**
  * Clean UI Header to handle authentication status displays.
  */
 
 export default function App() {
-  const { isLoaded } = useAuth();
+  const { isLoaded, getToken, isSignedIn } = useAuth();
+  const { getDashboardData } = useDashboard();
+
+  useEffect(() => {
+    if (!isSignedIn) return;
+
+    getDashboardData();
+  }, [isLoaded]);
 
   if (!isLoaded) {
     return (
@@ -40,6 +50,7 @@ export default function App() {
         <SignedIn>
           <SyncGateway>
             <div className="dashboard-grid">
+              <Dashboard />
               <BatteryStatus />
               <InteractionTracker />
             </div>

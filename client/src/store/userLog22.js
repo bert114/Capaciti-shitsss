@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import axios from "axios";
 import { useUi } from "./uiStore";
+import useDashboardStore from "./useDashboardStore";
 
 const BASE_API_URL = "http://localhost:3000/api/v1";
 
@@ -48,6 +49,7 @@ export const useLogStore = create((set, get) => ({
    * Saves or updates the primary daily baseline energy levels.
    */
   saveBaseline: async (getToken, baselineData) => {
+    set({ isLoading: true });
     try {
       const token = await getToken();
       const response = await axios.post(
@@ -56,13 +58,14 @@ export const useLogStore = create((set, get) => ({
         getAuthConfig(token),
       );
 
-      console.log(response.data);
-
+      useDashboardStore.getState().setBattery(baselineData.current_battery);
       set({ energyLog: response.data });
       return { success: true };
     } catch (err) {
       console.error("Error saving baseline metrics:", err);
       return { success: false, error: err };
+    } finally {
+      set({ isLoading: false });
     }
   },
 
