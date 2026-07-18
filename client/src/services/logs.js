@@ -1,8 +1,16 @@
-import apiClient from "../api/axiosClient.js";
+import { apiClient } from "../api/axiosClient";
 
 async function insertLogs(logs) {
-  const res = await apiClient.post("/api/logs", { ...logs });
-  return res.data.data;
+  try {
+    const res = await apiClient.post("/interactions", { ...logs });
+
+    return { success: true, response: res.data };
+  } catch (error) {
+    const message =
+      error.response.data.message || error.message || "server error";
+
+    return { success: false, response: { message } };
+  }
 }
 
 async function getLogs(logs) {

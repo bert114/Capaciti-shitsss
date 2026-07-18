@@ -1,13 +1,16 @@
 import { query } from "../config/db.js";
+import { sendError, sendSuccess } from "../utils/response.js";
 
 export const inserInteraction = async (req, res) => {
-  console.log(req.body);
-  const clerkId =
-    req.user.clerkId || req.auth?.userId || req.headers["x-user-id"];
-  const { duration_minutes, relationship_category, custom_name, drain_score } =
-    req.body;
-
   try {
+    const clerkId =
+      req.user.clerkId || req.auth?.userId || req.headers["x-user-id"];
+    const {
+      duration_minutes,
+      relationship_category,
+      custom_name,
+      drain_score,
+    } = req.body;
     const sql = `
       INSERT INTO social_interactions (user_id, duration_minutes, relationship_category, custom_name, drain_score)
       VALUES ($1, $2, $3, $4, $5)
@@ -20,10 +23,18 @@ export const inserInteraction = async (req, res) => {
       custom_name,
       drain_score,
     ]);
-    res.status(201).json(result.rows[0]);
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ error: "Failed to log interaction." });
+
+    sendSuccess({
+      message: "added a new interaction",
+      res,
+      result: result.rows[0],
+      statusCode: 201,
+      success: true,
+    });
+  } catch (error) {
+    return res
+      .status(500)
+      .json({ error: "Failed to log interaction.", message: error.message });
   }
 };
 
@@ -44,7 +55,6 @@ export const deleteInteraction = async (req, res) => {
     console.log(result.rows[0]);
     res.json({ success: true, deleted: result.rows[0] });
   } catch (err) {
-    console.error(err);
     res.status(500).json({ error: "Failed to delete interaction." });
   }
 };

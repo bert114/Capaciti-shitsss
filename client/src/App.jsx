@@ -1,74 +1,54 @@
-import React, { useEffect } from "react";
-import {
-  SignedIn,
-  SignedOut,
-  SignIn,
-  SignInButton,
-  SignUpButton,
-  useAuth,
-  UserButton,
-  useUser,
-} from "@clerk/clerk-react";
-import BatteryStatus from "./components/BatteryStatus.jsx";
-import AppHeader from "./components/header/Header.jsx";
-import LoadingSpinner from "./components/mini/LoadingSpinner.jsx";
-import SyncGateway from "./components/SyncGateway.jsx";
-import InteractionTracker from "./components/InteractionTracker.jsx";
+import Dashboard from "./pages/Dashboard.jsx";
+import MainLayout from "./pages/MainLayout.jsx";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { useUserStore } from "./store/user.store.js";
+import { useEffect } from "react";
+import { useAuth, useUser } from "@clerk/clerk-react";
+import injectAuthTokenProvider from "./api/axiosClient.js";
 import ToastNotification from "./components/ToastNotification.jsx";
-import Dashboard from "./components/Dashboard.jsx";
+import { fetchWeeklySocialMood } from "./services/dashboard.js";
 import useDashboard from "./hooks/useDashboard.jsx";
 
-/**
- * Clean UI Header to handle authentication status displays.
- */
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <MainLayout />,
+    children: [
+      {
+        index: true,
+        element: <Dashboard />,
+      },
+    ],
+  },
+]);
 
 export default function App() {
-  const { isLoaded, getToken, isSignedIn } = useAuth();
-  const { getDashboardData } = useDashboard();
+  const { getToken, isLoaded } = useAuth();
+  const { getWeeklyMood } = useDashboard();
 
   useEffect(() => {
-    if (!isSignedIn) return;
+    // Guard clause: Make sure Clerk is fully loaded AND we have a valid user
+    if (!isLoaded) return;
 
-    getDashboardData();
-  }, [isLoaded]);
+    const initializeDashboardData = async () => {
+      try {
+        // 1. Safe Injection
+        injectAuthTokenProvider(getToken);
 
-  if (!isLoaded) {
-    return (
-      <div className="loading-fullscreen">
-        <LoadingSpinner />
-      </div>
-    );
-  }
+        // 2. Fetch the fresh data securely
+        await getWeeklyMood();
+      } catch (error) {
+        console.error("Initialization error:", error);
+      }
+    };
+
+    initializeDashboardData();
+  }, [isLoaded, getToken, getWeeklyMood]);
 
   return (
-    <div className="app-container">
+    <>
       <ToastNotification />
-      <AppHeader />
-
-      <main className="app-main">
-        {/* Render application core layout under wrapper states */}
-        <SignedIn>
-          <SyncGateway>
-            <div className="dashboard-grid">
-              <Dashboard />
-              <BatteryStatus />
-              <InteractionTracker />
-            </div>
-          </SyncGateway>
-        </SignedIn>
-
-        <SignedOut>
-          <div className="auth-fallback">
-            <h2>
-              Please log in or register to access your core balance status.
-            </h2>
-            <p>
-              Your data stays completely isolated and encrypted securely via
-              standard token schemas.
-            </p>
-          </div>
-        </SignedOut>
-      </main>
-    </div>
+      <RouterProvider router={router} />
+    </>
   );
 }

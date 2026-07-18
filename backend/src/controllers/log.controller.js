@@ -17,7 +17,7 @@ export const insertEnergy = async (req, res) => {
     res.json(result.rows[0]);
   } catch (err) {
     console.error(err);
-    res.status(500).json({ error: "Failed to save energy log." });
+    res.status(500).json({ message: "Failed to save energy log." });
   }
 };
 

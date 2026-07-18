@@ -1,24 +1,37 @@
 import { useAuth } from "@clerk/clerk-react";
-import React, { useEffect } from "react";
-
+import React, { useEffect, useState } from "react";
+import { fetchWeeklySocialMood } from "../services/dashboard";
 import useDashboardStore from "../store/useDashboardStore.js";
 
 function useDashboard() {
-  const { getToken } = useAuth();
+  const [activeModal, setActiveModal] = useState(null);
+  const weeklyMood = useDashboardStore((state) => state.weeklyMood);
+  const setWeeklyMood = useDashboardStore((state) => state.setMood);
 
-  const fetchDashboardData = useDashboardStore(
-    (state) => state.fetchDashboardData,
-  );
+  useEffect(() => {
+    console.log(weeklyMood);
+  }, [weeklyMood]);
 
-  const battery = useDashboardStore((state) => state.battery);
+  useEffect(() => {
+    const handleModalToggle = (event) => {
+      setActiveModal(event.detail.modal);
+    };
 
-  const getDashboardData = () => {
-    fetchDashboardData(getToken);
+    window.addEventListener("open-app-modal", handleModalToggle);
+    return () =>
+      window.removeEventListener("open-app-modal", handleModalToggle);
+  }, []);
+
+  const getWeeklyMood = async () => {
+    const res = await fetchWeeklySocialMood();
+
+    setWeeklyMood(res);
   };
 
   return {
-    battery,
-    getDashboardData,
+    activeModal,
+    weeklyMood,
+    getWeeklyMood,
   };
 }
 

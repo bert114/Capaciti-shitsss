@@ -1,21 +1,30 @@
 import axios from "axios";
-import { useUserStore } from "../store/user.store.js";
 
-const apiClient = axios.create({
+export const apiClient = axios.create({
   baseURL: "http://localhost:3000/api/v1/",
 });
 
+let getClerkToken = null;
+
+const injectAuthTokenProvider = (tokenProviderFn) => {
+  getClerkToken = tokenProviderFn;
+};
+
 apiClient.interceptors.request.use(
-  (config) => {
-    const token = useUserStore.getState().token;
-
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
+  async (config) => {
+    try {
+      if (getClerkToken) {
+        const token = await getClerkToken();
+        if (token) {
+          config.headers.Authorization = `Bearer ${token}`;
+        }
+      }
+    } catch (error) {
+      console.error("Failed to fetch dynamic Clerk token:", error);
     }
-
     return config;
   },
   (error) => Promise.reject(error),
 );
 
-export default apiClient;
+export default injectAuthTokenProvider;

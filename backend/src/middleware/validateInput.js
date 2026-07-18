@@ -1,5 +1,5 @@
 import { validateAndClean } from "../helper/validation.js";
-import { sendError, sendSuccess } from "../utils/response.js";
+import { sendError, sendSuccess, throwCreateError } from "../utils/response.js";
 
 const VALIDATION_SCHEMA = {
   categories: ["work", "family", "friends", "partner"],
@@ -9,8 +9,6 @@ const VALIDATION_SCHEMA = {
 export const validateLogInput = (req, res, next) => {
   const { relationship_category, custom_name, duration_minutes, drain_score } =
     req.body;
-
-  console.log(req.body);
 
   const { relationshipCategory, customName, durationMinutes, drainScore } =
     validateAndClean({
@@ -52,3 +50,35 @@ export function validateEnergyInsert(req, res, next) {
 
   next();
 }
+
+export const validateInteraction = (req, res, next) => {
+  const requiredFields = [
+    "duration_minutes",
+    "relationship_category",
+    "custom_name",
+    "drain_score",
+  ];
+
+  const missingFields = [];
+
+  for (const field of requiredFields) {
+    const value = req.body[field];
+
+    if (
+      value === undefined ||
+      value === null ||
+      (typeof value === "string" && value.trim() === "")
+    ) {
+      missingFields.push(field);
+    }
+  }
+
+  if (missingFields.length > 0) {
+    throwCreateError(
+      `Validation failed. The following fields cannot be empty: ${missingFields.join(", ")}`,
+      400,
+    );
+  }
+
+  next();
+};

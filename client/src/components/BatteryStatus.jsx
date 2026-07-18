@@ -41,7 +41,7 @@ export default function BatteryStatus() {
   const burnoutRisk = useEnergyStore((state) => state.burnoutRisk);
 
   return (
-    <div className="battery-card">
+    <section className="battery-card">
       <h2 className="battery-card__title">Your Primary Balance Status</h2>
 
       <EnergyDisplay batteryPercentage={battery} />
@@ -62,6 +62,6 @@ export default function BatteryStatus() {
           value={`${burnoutRisk}%`}
         />
       </div>
-    </div>
+    </section>
   );
 }

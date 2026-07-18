@@ -9,6 +9,7 @@ const useDashboardStore = create((set, get) => ({
   fetchStatus: null,
   errorReason: null,
   battery: 100,
+  weeklyMood: [],
 
   // Actions
   fetchDashboardData: async (getToken) => {
@@ -51,6 +52,10 @@ const useDashboardStore = create((set, get) => ({
         errorReason: errorMessage,
       });
     }
+  },
+
+  setMood: (mood) => {
+    set({ weeklyMood: mood });
   },
 
   setBattery: (battery) => set({ battery }),

@@ -35,11 +35,14 @@ const buildErrorResponseBody = (err) => {
  * CRITICAL: This must be registered AFTER all routes and other middlewares.
  */
 const globalErrorHandler = (err, req, res, next) => {
-  logInternalError(err, req);
+  const statusCode = err.statusCode || 500;
+  console.log(err.message);
 
-  const errorResponse = buildErrorResponseBody(err);
-
-  res.status(errorResponse.status).json(errorResponse);
+  res.status(statusCode).json({
+    success: false,
+    message: err.message || "Internal Server Error",
+    status: err.status || "error",
+  });
 };
 
 // Exporting as a clean, functional module

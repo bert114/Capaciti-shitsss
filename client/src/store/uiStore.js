@@ -1,4 +1,3 @@
-// stores/useUi.js
 import { create } from "zustand";
 import axios from "axios";
 
@@ -48,6 +47,7 @@ export const useUi = create((set, get) => ({
   resetSync: () => set({ syncStatus: "idle", errorReason: null }),
 
   showToast: (message, status = "success", duration = 4000) => {
+    console.log(message);
     if (toastTimeout) clearTimeout(toastTimeout);
 
     set({ visible: true, message, status });
