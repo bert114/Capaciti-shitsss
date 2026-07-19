@@ -1,115 +1,100 @@
-/* Container Spacing */
-.space-y-gutter {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem; /* Equivalent to gutter spacing */
+/* Layout & Grid Setup */
+.space-y-gutter > * + * {
+  margin-top: 1.5rem;
 }
 
-/* Headings */
 .headline-lg {
-  font-size: 1.75rem;
-  font-weight: 700;
-  line-height: 1.25;
-  color: #1f2937; /* Dark text */
-  margin: 0;
-}
-
-/* ----------------------------------
-   1. The Responsive Grid Layout
--------------------------------------*/
-.interactions-grid {
-  display: grid;
-  grid-template-columns: 1fr; /* Stacked on mobile */
-  gap: 1rem;
-}
-
-/* Responsive breakpoint: Tablets and Desktops (md:grid-cols-3) */
-@media (min-width: 768px) {
-  .interactions-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-/* ----------------------------------
-   2. Glass Card Base Layout
--------------------------------------*/
-.glass-card {
-  background: rgba(255, 255, 255, 0.45);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 1rem; /* 16px (rounded-2xl) */
-  padding: 1.5rem; /* p-6 */
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
-}
-
-/* Card typography & metadata */
-.label-caps {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: #6b7280; /* Muted gray text */
-  margin: 0 0 0.25rem 0;
-}
-
-.card-count {
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #111827;
-  margin: 0;
-}
-
-.impact-metric {
-  margin-top: 1rem;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-}
-
-/* Round Badge Base */
-.status-badge {
-  margin-top: 0.5rem;
-  padding: 0.125rem 0.5rem;
-  font-size: 10px;
-  border-radius: 9999px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-}
-
-/* ----------------------------------
-   3. Circle Icon Wrapper Properties
--------------------------------------*/
-.icon-circle {
-  width: 3rem; /* w-12 */
-  height: 3rem; /* h-12 */
-  border-radius: 9999px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   margin-bottom: 1rem;
 }
 
-/* ----------------------------------
-   4. The Dynamic Color Themes
--------------------------------------*/
-/* Drain State Theme (Negative Impact) */
-.theme-drain {
-  color: #dc2626; /* Error Red */
-}
-.bg-drain {
-  background-color: rgba(220, 38, 38, 0.1); /* Error Red with opacity */
+.interactions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
 }
 
-/* Charge State Theme (Positive Impact) */
+@media (min-width: 640px) {
+  .interactions-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .interactions-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Card Styling */
+.glass-card {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(229, 231, 235, 0.5);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+/* Centered Icon Container */
+.icon-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+/* Forces Lucide SVGs to scale and align inside the circle wrapper */
+.icon-circle svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  display: block;
+}
+
+.impact-metric {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-top: 0.25rem;
+}
+
+.status-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  margin-top: auto;
+}
+
+/* Dynamic State Themes: Positive Impact (Life-Giving) */
 .theme-charge {
-  color: #2563eb; /* Primary Blue */
+  color: #16a34a;
 }
 .bg-charge {
-  background-color: rgba(37, 99, 235, 0.1); /* Primary Blue with opacity */
+  background-color: #f0fdf4;
+}
+
+/* Dynamic State Themes: Negative Impact (High Drain) */
+.theme-drain {
+  color: #dc2626;
+}
+.bg-drain {
+  background-color: #fef2f2;
+}
+
+/* Dynamic State Themes: Baseline Impact (Neutral Fallback) */
+.theme-neutral {
+  color: #374151;
+}
+.bg-neutral {
+  background-color: #f3f4f6;
 }

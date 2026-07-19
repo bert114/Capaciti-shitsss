@@ -1,6 +1,9 @@
 import React, { useState } from "react";
 import { X } from "lucide-react";
 import { dispatchModalTrigger } from "../utils/dashboard";
+import { useEnergyLog } from "../hooks/useEnergyLog";
+import { useEffect } from "react";
+import useDashboard from "../hooks/useDashboard";
 
 const getMoodDescriptor = (score) => {
   if (score <= 2) return "Struggling";
@@ -17,6 +20,8 @@ const getCurrentLocalDateString = () => {
 const DailyCheckInModal = () => {
   const [energyPercentage, setEnergyPercentage] = useState(50);
   const [moodScore, setMoodScore] = useState(5);
+  const { getWeeklyMood } = useDashboard();
+  const { submitLog, loading, currentLog, error } = useEnergyLog();
 
   const handleFormSubmit = (event) => {
     event.preventDefault();
@@ -27,7 +32,7 @@ const DailyCheckInModal = () => {
       log_date: getCurrentLocalDateString(),
     };
 
-    onSubmit(checkInPayload);
+    submitLog(checkInPayload, getWeeklyMood);
   };
 
   return (
@@ -112,7 +117,7 @@ const DailyCheckInModal = () => {
             >
               Cancel
             </button>
-            <button type="submit" className="btn-submit">
+            <button type="submit" className="btn-submit" disabled={loading}>
               Log Entry
             </button>
           </div>

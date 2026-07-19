@@ -32,7 +32,6 @@ app.use(
 
 app.use(clerkMiddleware()); // Globally hooks Clerk authentication into req.auth
 
-// base http://localhost:3000/api/v1/
 const BASE_URL = "/api/v1";
 
 app.use(`${BASE_URL}/auth/sync`, userRoute);
@@ -42,7 +41,6 @@ app.use(`${BASE_URL}/interactions`, interactionRoute);
 
 app.use(globalErrorHandler);
 
-// 4. Start Server Listening
 app.listen(PORT, () => {
   console.log(`===========================================`);
   console.log(`🚀 Server running on http://localhost:${PORT}`);

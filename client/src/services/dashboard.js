@@ -1,4 +1,6 @@
 import { apiClient } from "../api/axiosClient.js";
+import useDashboardStore from "../store/useDashboardStore.js";
+import { getFormattedDate } from "../utils/date.js";
 
 export const fetchWeeklySocialMood = async () => {
   try {
@@ -10,5 +12,39 @@ export const fetchWeeklySocialMood = async () => {
     const errorMessage =
       error.response?.data?.error || "Failed to fetch weekly mood metrics.";
     throw new Error(errorMessage);
+  }
+};
+
+export const getEnergy = async () => {
+  const setEnergy = useDashboardStore.getState().setEnergy;
+
+  try {
+    const res = await apiClient.get(`/logs/energy/${getFormattedDate()}`);
+
+    setEnergy(res.data.result);
+
+    return { success: true, res: res.data.result };
+  } catch (error) {
+    console.log(error.message);
+    return { success: false, res: "error" };
+  }
+};
+
+const getWeeklyMood = async () => {
+  const res = await fetchWeeklySocialMood();
+
+  setWeeklyMood(res);
+};
+
+export const getEnergyFlux = async () => {
+  const setEnergyFlux = useDashboardStore.getState().setFlux;
+
+  try {
+    const res = await apiClient.get(`/analytics/dashboard/energyFlux`);
+
+    setEnergyFlux(res.data.energyFlux);
+    return res.data.energyFlux;
+  } catch (error) {
+    return false;
   }
 };

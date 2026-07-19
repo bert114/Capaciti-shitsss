@@ -36,7 +36,7 @@ const MetricBadge = ({ icon: Icon, modifierClass, label, value }) => (
 
 // --- MAIN COMPONENT ---
 export default function BatteryStatus() {
-  const battery = useDashboardStore((state) => state.battery);
+  const battery = useDashboardStore((state) => state.energy.current_battery);
   const mood = useEnergyStore((state) => state.mood);
   const burnoutRisk = useEnergyStore((state) => state.burnoutRisk);
 

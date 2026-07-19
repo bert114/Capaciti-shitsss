@@ -1,5 +1,6 @@
 import { query } from "../config/db.js";
 import { getWeeklySocialMoodData } from "../services/socialMood.js";
+import { formatWeeklyMood } from "../utils/socialMood.js";
 
 export const getUserLogs = async (req, res) => {
   const clerkId = req.user.clerkId;
@@ -71,10 +72,9 @@ export const getWeeklySocialMood = async (req, res) => {
     const userId = req.user.clerkId;
 
     const weeklyChartData = await getWeeklySocialMoodData(userId);
+    const formatedWeek = formatWeeklyMood(weeklyChartData.data);
 
-    console.log(weeklyChartData);
-
-    return res.status(200).json(weeklyChartData);
+    return res.status(200).json(formatedWeek);
   } catch (error) {
     console.error("Error fetching weekly social mood metrics:", error);
     return res.status(500).json({ error: "Internal server error" });

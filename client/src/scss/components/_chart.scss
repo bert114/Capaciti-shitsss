@@ -1,38 +1,37 @@
 /* Container Layout */
-.mood-card {
-  background-color: rgba(255, 255, 255, 0.08);
+.glass-card {
+  background: rgba(255, 255, 255, 0.75);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(229, 231, 235, 0.5);
   border-radius: 1rem;
-  padding: 2rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1.5rem;
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  font-family:
-    system-ui,
-    -apple-system,
-    sans-serif;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
 }
 
+.layout-left-align {
+  text-align: left;
+}
+
+/* Header Section Alignment */
 .mood-card-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  width: 100%;
 }
 
-.mood-card-title {
+.text-left {
+  text-align: left;
+}
+
+.card-count {
   font-size: 1.5rem;
-  font-weight: 700;
-  margin: 0 0 0.375rem 0;
-  color: #1f2937; /* Fallback text color */
-}
-
-.mood-card-subtitle {
-  color: #4b5563;
-  display: flex;
-  align-items: center;
-  gap: 0.375rem;
+  font-weight: 600;
+  color: #111827;
   margin: 0;
 }
 
@@ -40,37 +39,55 @@
   text-align: right;
 }
 
-.mood-baseline-value {
-  color: #6366f1; /* Your custom theme Primary Color */
-  font-weight: 700;
-  font-size: 1.5rem;
-  margin: 0;
-}
-
-.mood-baseline-label {
-  color: #6b7280;
+.label-caps {
   font-size: 0.75rem;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
+  color: #6b7280;
   margin: 0;
 }
 
-/* Chart Architecture */
+/* Inline typography handling */
+.font-normal {
+  font-weight: 400;
+}
+.normal-case {
+  text-transform: none;
+}
+.font-bold {
+  font-weight: 700;
+}
+.text-gray-900 {
+  color: #111827;
+}
+.mt-1 {
+  margin-top: 0.25rem;
+}
+.mt-2 {
+  margin-top: 0.5rem;
+}
+.text-\[10px\] {
+  font-size: 10px;
+}
+
+/* Chart Architecture Canvas */
 .mood-chart-canvas {
   height: 11rem;
   width: 100%;
   display: flex;
   align-items: flex-end;
-  gap: 0.5rem;
-  padding: 0 0.5rem 0.5rem 0.5rem;
-  border-bottom: 1px solid rgba(107, 114, 128, 0.2);
+  gap: 0.75rem;
+  padding: 1.5rem 0.5rem 0.5rem 0.5rem;
+  border-bottom: 1px solid rgba(229, 231, 235, 0.8);
   box-sizing: border-box;
 }
 
+/* FIXED: Replaced invalid flex-col layout syntax */
 .mood-chart-column {
   flex: 1;
   display: flex;
-  flex-col: column;
+  flex-direction: column;
   align-items: center;
   height: 100%;
   justify-content: flex-end;
@@ -79,96 +96,94 @@
 
 .mood-chart-bar {
   width: 100%;
-  border-top-left-radius: 0.5rem;
-  border-top-right-radius: 0.5rem;
+  max-width: 2.5rem;
+  border-top-left-radius: 0.375rem;
+  border-top-right-radius: 0.375rem;
   transition: all 0.3s ease;
   cursor: pointer;
 }
 
-/* Chart Bar Color Modifiers */
+/* Chart Bar Color Status Variations */
 .bar-inactive {
-  background-color: rgba(99, 102, 241, 0.1);
+  background-color: rgba(107, 114, 128, 0.1);
 }
 
 .bar-inactive:hover {
-  background-color: rgba(99, 102, 241, 0.2);
+  background-color: rgba(107, 114, 128, 0.2);
 }
 
 .bar-excellent {
-  background-color: #10b981;
-  box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.2);
+  background-color: #16a34a;
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.2);
 }
 
 .bar-great {
-  background-color: #6366f1;
-  box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.2);
+  background-color: #2563eb;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
 }
 
 .bar-good {
-  background-color: #f59e0b;
-  box-shadow: 0 10px 15px -3px rgba(245, 158, 11, 0.2);
+  background-color: #d97706;
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.2);
 }
 
 .bar-low {
-  background-color: #f43f5e;
-  box-shadow: 0 10px 15px -3px rgba(244, 63, 94, 0.2);
+  background-color: #dc2626;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.2);
 }
 
-/* Tooltips & Axis Labels */
+/* Tooltips */
 .mood-chart-tooltip {
   position: absolute;
-  top: -2rem;
+  top: -1rem;
   left: 50%;
   transform: translateX(-50%) scale(0.95);
-  background-color: #1f2937;
+  background-color: #111827;
   color: #ffffff;
   font-size: 10px;
+  font-weight: 600;
   padding: 0.25rem 0.5rem;
   border-radius: 0.25rem;
   transition: all 0.2s ease;
   pointer-events: none;
-  z-10: 10;
   opacity: 0;
+  z-index: 10; /* FIXED: Replaced invalid z-10 attribute styling */
 }
 
+/* Hover & Active Tooltip Visibility States */
 .mood-chart-column:hover .mood-chart-tooltip,
 .mood-chart-tooltip.tooltip-visible {
   opacity: 1;
   transform: translateX(-50%) scale(1);
+  top: -1.5rem;
 }
 
-.mood-chart-label {
-  position: absolute;
-  bottom: -1.5rem;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  color: #6b7280;
-}
-
-/* Insight Box Element */
+/* Insight Box Architecture */
 .mood-insight-box {
   display: flex;
   align-items: center;
   gap: 0.75rem;
   padding: 1rem;
-  background-color: rgba(243, 244, 246, 0.6);
   border-radius: 0.75rem;
-  margin-top: 1rem;
 }
 
 .insight-icon {
-  color: #6366f1;
+  font-size: 1.25rem;
 }
 
 .insight-text {
   font-size: 0.875rem;
-  color: #4b5563;
-  font-style: italic;
   margin: 0;
 }
 
-/* Helper Utilities */
-.font-bold {
-  font-weight: 700;
+.text-gray-700 {
+  color: #374151;
+}
+
+/* Theme Utilities */
+.theme-charge {
+  color: #16a34a;
+}
+.bg-charge {
+  background-color: #f0fdf4;
 }

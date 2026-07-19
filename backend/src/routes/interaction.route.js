@@ -1,5 +1,4 @@
 import express from "express";
-import { getLogs, insertEnergy } from "../controllers/log.controller.js";
 import { clerkMiddleware } from "@clerk/express";
 import { injectUser } from "../middleware/inject.js";
 import {

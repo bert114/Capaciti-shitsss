@@ -6,23 +6,13 @@ import {
   getMoodConfigByScore,
 } from "../utils/moodUtils.js";
 import useDashboard from "../hooks/useDashboard.jsx";
-
 export default function MoodTrend() {
-  // 1. Pull live data and the refresh handler from your hook
   const { getWeeklyMood, weeklyMood } = useDashboard();
 
-  // 2. Fetch the data from the database on mount
-  useEffect(() => {
-    getWeeklyMood();
-  }, [getWeeklyMood]);
-
-  // Keep your baseline context clean and static
   const baselineComparison = 22;
 
-  // 3. Drive chart and header intelligence dynamically from your database records
   const todayData = useMemo(() => {
     if (!weeklyMood || !weeklyMood.length) return null;
-    // Find the record marked as TODAY, fallback to the last logged day if missing
     return (
       weeklyMood.find((day) => day.isToday) || weeklyMood[weeklyMood.length - 1]
     );
@@ -33,37 +23,34 @@ export default function MoodTrend() {
     return getMoodConfigByScore(currentScore);
   }, [todayData]);
 
-  // Guard Clause: Prevent layout breakages if the API is loading or empty
   if (!weeklyMood || weeklyMood.length === 0) {
     return (
-      <section className="mood-card min-h-[300px] flex items-center justify-center">
-        <p className="text-muted-foreground animate-pulse">
-          Loading mood trends...
-        </p>
+      <section className="glass-card min-h-[350px] justify-center">
+        <p className="label-caps animate-pulse">Loading mood trends...</p>
       </section>
     );
   }
 
   return (
-    <section className="mood-card">
+    <section className="glass-card layout-left-align">
       {/* Header Section */}
       <div className="mood-card-header">
-        <div>
-          <h3 className="mood-card-title">Mood Trend</h3>
-          <p className="mood-card-subtitle">
+        <div className="text-left">
+          <h3 className="card-count">Mood Trend</h3>
+          <p className="label-caps font-normal normal-case mt-1">
             <span>Current: </span>
             <span>{currentMoodConfig.emoji} </span>
-            <span className="font-bold">
+            <span className="font-bold text-gray-900">
               {currentMoodConfig.label} (
               {convertToDisplayScore(todayData?.moodScore || 0)})
             </span>
           </p>
         </div>
         <div className="mood-baseline-container">
-          <p className="mood-baseline-value">
+          <p className="theme-charge card-count">
             {formatPercentageSign(baselineComparison)}
           </p>
-          <p className="mood-baseline-label">VS BASELINE</p>
+          <p className="label-caps">VS BASELINE</p>
         </div>
       </div>
 
@@ -85,23 +72,23 @@ export default function MoodTrend() {
             />
 
             {/* X-Axis Day Labels */}
-            <span className="mood-chart-label">{day.day}</span>
+            <span className="label-caps mt-2 text-[10px]">{day.day}</span>
           </div>
         ))}
       </div>
 
       {/* Insight Section */}
-      <div className="mood-insight-box">
+      <div className="mood-insight-box bg-charge theme-charge">
         <span
           className="material-symbols-outlined insight-icon"
           aria-hidden="true"
         >
           psychology
         </span>
-        <p className="insight-text">
-          "Your mood is{" "}
+        <p className="insight-text text-gray-700">
+          Your mood is{" "}
           <span className="font-bold">{baselineComparison}% higher</span> when
-          your energy exceeds 70%."
+          your energy exceeds 70%.
         </p>
       </div>
     </section>

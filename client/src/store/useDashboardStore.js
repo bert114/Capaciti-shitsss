@@ -4,6 +4,8 @@ import { useUi } from "./uiStore.js";
 
 const useDashboardStore = create((set, get) => ({
   // Data State
+  energy: {},
+  energyFlux: {},
   energyLogs: {},
   socialInteractions: [],
   fetchStatus: null,
@@ -53,6 +55,14 @@ const useDashboardStore = create((set, get) => ({
       });
     }
   },
+
+  setEnergy: (energy) => {
+    set({ energy: { ...energy } });
+
+    console.log(get().energy);
+  },
+
+  setFlux: (obj) => set({ energyFlux: obj }),
 
   setMood: (mood) => {
     set({ weeklyMood: mood });

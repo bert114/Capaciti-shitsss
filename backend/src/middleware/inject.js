@@ -2,13 +2,8 @@ import { clerkClient } from "@clerk/express";
 import { getUserAccount } from "../utils/clerk.js";
 
 export const injectUser = async (req, res, next) => {
-  console.log("na hit");
   try {
     const auth = await req.auth(req);
-
-    console.log(auth);
-
-    console.log(auth);
 
     if (!auth || !auth.userId) {
       return res

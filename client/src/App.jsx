@@ -23,27 +23,28 @@ const router = createBrowserRouter([
 ]);
 
 export default function App() {
-  const { getToken, isLoaded } = useAuth();
-  const { getWeeklyMood } = useDashboard();
+  const { getToken, isLoaded, userId } = useAuth();
+  const { getWeeklyMood, getEnergyByDate, getInteractionAnalysis } =
+    useDashboard();
 
   useEffect(() => {
     // Guard clause: Make sure Clerk is fully loaded AND we have a valid user
-    if (!isLoaded) return;
+    if (!isLoaded || !userId) return;
 
     const initializeDashboardData = async () => {
       try {
-        // 1. Safe Injection
         injectAuthTokenProvider(getToken);
 
-        // 2. Fetch the fresh data securely
         await getWeeklyMood();
+        await getEnergyByDate();
+        await getInteractionAnalysis();
       } catch (error) {
         console.error("Initialization error:", error);
       }
     };
 
     initializeDashboardData();
-  }, [isLoaded, getToken, getWeeklyMood]);
+  }, [isLoaded, userId, getToken, getWeeklyMood]);
 
   return (
     <>

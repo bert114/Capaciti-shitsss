@@ -6,7 +6,6 @@ let toastTimeout = null;
 export const useUi = create((set, get) => ({
   syncStatus: "idle", // "idle" | "syncing" | "success" | "failed"
   errorReason: null,
-
   visible: false,
   status: "info", // 'success' | 'error' | 'info'
   message: "",

@@ -7,6 +7,7 @@ import {
 import apiClient from "../api/axiosClient";
 import { insertLogs } from "../services/logs";
 import { useUi } from "../store/uiStore.js";
+import { getEnergyFlux } from "../services/dashboard.js";
 
 function useInteractionHooks() {
   const showToast = useUi((state) => state.showToast);
@@ -30,6 +31,8 @@ function useInteractionHooks() {
     const { success, response } = await insertLogs(payload);
 
     let state = success ? "success" : "error";
+
+    await getEnergyFlux();
 
     if (success) {
       dispatchModalTrigger("close");

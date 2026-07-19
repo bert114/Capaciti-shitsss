@@ -1,8 +1,16 @@
+import { useUi } from "../store/uiStore";
+
 export const dispatchModalTrigger = (modalName) => {
   const event = new CustomEvent("open-app-modal", {
     detail: { modal: modalName },
   });
   window.dispatchEvent(event);
+};
+
+export const toast = (message, status = "success", duration = 4000) => {
+  const showToast = useUi.getState().showToast;
+
+  showToast(message, status, duration);
 };
 
 export const getEnergyAnalysisMetadata = (score) => {
