@@ -17,10 +17,10 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-//await testConnection();
 
-// 1. Global Middleware
-app.use(express.json()); // Parses incoming JSON requests
+
+
+app.use(express.json()); 
 app.use(
   cors({
     origin: "http://localhost:5173",
@@ -30,7 +30,7 @@ app.use(
   }),
 );
 
-app.use(clerkMiddleware()); // Globally hooks Clerk authentication into req.auth
+app.use(clerkMiddleware()); 
 
 const BASE_URL = "/api/v1";
 

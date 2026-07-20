@@ -38,7 +38,7 @@ const DailyCheckInModal = () => {
   return (
     <div className="modal-overlay">
       <div className="modal-container">
-        {/* Header Section */}
+        {}
         <div className="modal-header">
           <h2 className="modal-title">Daily Energy & Mood Check-in</h2>
           <button
@@ -50,9 +50,9 @@ const DailyCheckInModal = () => {
           </button>
         </div>
 
-        {/* Input Form */}
+        {}
         <form onSubmit={handleFormSubmit} className="modal-form">
-          {/* Energy Slider Layout */}
+          {}
           <div className="slider-section">
             <div className="slider-header">
               <label htmlFor="energy-slider" className="slider-label">
@@ -75,7 +75,7 @@ const DailyCheckInModal = () => {
             />
           </div>
 
-          {/* Mood Slider Layout */}
+          {}
           <div className="slider-section">
             <div className="slider-header">
               <label htmlFor="mood-slider" className="slider-label">
@@ -108,7 +108,7 @@ const DailyCheckInModal = () => {
             </div>
           </div>
 
-          {/* Action Footer Button Group */}
+          {}
           <div className="modal-footer">
             <button
               type="button"

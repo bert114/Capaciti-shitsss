@@ -1,14 +1,14 @@
-/* ==========================================================================
-   1. Modal Container & Background Overlay
-   ========================================================================== */
+
+
+
 .modal-overlay {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(15, 23, 42, 0.6); /* Modern slate backdrop */
-  backdrop-filter: blur(4px); /* Smooth background blur */
+  background-color: rgba(15, 23, 42, 0.6); 
+  backdrop-filter: blur(4px); 
   display: flex;
   align-items: center;
   justify-content: center;
@@ -18,7 +18,7 @@
 
 .minimal-modal-container {
   position: relative;
-  max-width: 30rem; /* Compact layout optimized for 4 inputs */
+  max-width: 30rem; 
   width: 100%;
   padding: 2.25rem 1.5rem 1.5rem 1.5rem;
   background-color: #ffffff;
@@ -30,9 +30,9 @@
   box-sizing: border-box;
 }
 
-/* ==========================================================================
-   2. Absolute Window Close Trigger
-   ========================================================================== */
+
+
+
 .modal-close-trigger {
   position: absolute;
   top: 1rem;
@@ -59,9 +59,9 @@
   height: 1.25rem;
 }
 
-/* ==========================================================================
-   3. Quick Log Layout & Typography
-   ========================================================================== */
+
+
+
 .quick-log-container {
   display: flex;
   flex-direction: column;
@@ -97,9 +97,9 @@
   color: #334155;
 }
 
-/* ==========================================================================
-   4. Category Button Grid (Input #1)
-   ========================================================================== */
+
+
+
 .category-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -139,9 +139,9 @@
   color: #1d4ed8;
 }
 
-/* ==========================================================================
-   5. Form Text Inputs (Inputs #2 & #3)
-   ========================================================================== */
+
+
+
 .inline-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -166,9 +166,9 @@
   box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15);
 }
 
-/* ==========================================================================
-   6. 1 - 10 Range Slider & Badges (Input #4)
-   ========================================================================== */
+
+
+
 .slider-header {
   display: flex;
   justify-content: space-between;
@@ -225,9 +225,9 @@
   color: #94a3b8;
 }
 
-/* ==========================================================================
-   7. Form Actions & Submission Elements
-   ========================================================================== */
+
+
+
 .submit-action-btn {
   width: 100%;
   padding: 0.75rem;

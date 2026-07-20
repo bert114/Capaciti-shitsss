@@ -1,18 +1,18 @@
 import { query } from "../config/db.js";
-/**
- * Checks if a given email address already exists in the users database.
- * @param {string} email - The email address to check.
- * @returns {Promise<boolean>} True if the email exists, false otherwise.
- */
 
-/**
- * Inserts a new user record into the database.
- * @param {Object} userDetails - The user details object.
- * @param {string} userDetails.email - The user's normalized email address.
- * @param {string} userDetails.hashedPassword - The securely hashed password.
- * @param {string} userDetails.role - The user's role (e.g., 'user', 'admin').
- * @returns {Promise<Object>} The newly created user record (excluding password is recommended in actual usage).
- */
+
+
+
+
+
+
+
+
+
+
+
+
+
 export const createUserRecord = async (user) => {
   const { email, clerkId } = user;
   const insertUserQuery = `

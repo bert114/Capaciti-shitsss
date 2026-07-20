@@ -2,13 +2,13 @@ import { query } from "../config/db.js";
 import { validateEnergyLog } from "../helper/energy.js";
 import { getLocalYYYYMMDD } from "../utils/socialMood.js";
 
-// @desc    Create or Update (Upsert) Daily Log
-// @route   POST /api/v1/logs/energy
+
+
 export const upsertEnergyLog = async (req, res, next) => {
   const userId = req.user.clerkId;
   const { current_battery, mood_score, log_date } = req.body;
 
-  // Default to today's date if not provided (YYYY-MM-DD format)
+  
   const targetDate = log_date || getLocalYYYYMMDD();
 
   const validation = validateEnergyLog(current_battery, mood_score);
@@ -39,8 +39,8 @@ export const upsertEnergyLog = async (req, res, next) => {
   }
 };
 
-// @desc    Get All Logs for Authenticated User
-// @route   GET /api/v1/logs/energy
+
+
 export const getAllEnergyLogs = async (req, res, next) => {
   const userId = req.user.id;
 
@@ -60,11 +60,11 @@ export const getAllEnergyLogs = async (req, res, next) => {
   }
 };
 
-// @desc    Get Single Log By Date
-// @route   GET /api/v1/logs/energy/:date
+
+
 export const getEnergyLogByDate = async (req, res, next) => {
   const userId = req.user.clerkId;
-  const { date } = req.params; // Expects 'YYYY-MM-DD'
+  const { date } = req.params; 
 
   try {
     const queryText = `
@@ -88,8 +88,8 @@ export const getEnergyLogByDate = async (req, res, next) => {
   }
 };
 
-// @desc    Patch Single Metric
-// @route   PATCH /api/v1/logs/energy/:date
+
+
 export const patchEnergyLog = async (req, res, next) => {
   const userId = req.user.id;
   const { date } = req.params;
@@ -102,7 +102,7 @@ export const patchEnergyLog = async (req, res, next) => {
   }
 
   try {
-    // Build dynamic patch query safely
+    
     let counter = 3;
     const updates = [];
     const values = [userId, date];
@@ -148,8 +148,8 @@ export const patchEnergyLog = async (req, res, next) => {
   }
 };
 
-// @desc    Remove Log Entry
-// @route   DELETE /api/v1/logs/energy/:date
+
+
 export const deleteEnergyLog = async (req, res, next) => {
   const userId = req.user.id;
   const { date } = req.params;

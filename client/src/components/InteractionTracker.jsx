@@ -42,7 +42,7 @@ export default function InteractionTracker() {
 
   return (
     <div className="tracker-dashboard">
-      {/* LEFT COLUMN PANEL: BASELINE CONFIGS */}
+      {}
       <div className="tracker-dashboard__sidebar">
         <section className="tracker-section">
           <h1>{battery}"dnduhduhdu"</h1>
@@ -153,7 +153,7 @@ export default function InteractionTracker() {
         )}
       </section>
 
-      {/* --- POPUP OVERLAY DIALOG (THE MODAL) --- */}
+      {}
       {isModalOpen && (
         <div className="modal-overlay" onClick={() => setIsModalOpen(false)}>
           <div className="modal-window" onClick={(e) => e.stopPropagation()}>

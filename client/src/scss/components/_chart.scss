@@ -1,4 +1,4 @@
-/* Container Layout */
+
 .glass-card {
   background: rgba(255, 255, 255, 0.75);
   backdrop-filter: blur(12px);
@@ -16,7 +16,7 @@
   text-align: left;
 }
 
-/* Header Section Alignment */
+
 .mood-card-header {
   display: flex;
   align-items: center;
@@ -48,7 +48,7 @@
   margin: 0;
 }
 
-/* Inline typography handling */
+
 .font-normal {
   font-weight: 400;
 }
@@ -71,7 +71,7 @@
   font-size: 10px;
 }
 
-/* Chart Architecture Canvas */
+
 .mood-chart-canvas {
   height: 11rem;
   width: 100%;
@@ -83,7 +83,7 @@
   box-sizing: border-box;
 }
 
-/* FIXED: Replaced invalid flex-col layout syntax */
+
 .mood-chart-column {
   flex: 1;
   display: flex;
@@ -103,7 +103,7 @@
   cursor: pointer;
 }
 
-/* Chart Bar Color Status Variations */
+
 .bar-inactive {
   background-color: rgba(107, 114, 128, 0.1);
 }
@@ -132,7 +132,7 @@
   box-shadow: 0 4px 12px rgba(220, 38, 38, 0.2);
 }
 
-/* Tooltips */
+
 .mood-chart-tooltip {
   position: absolute;
   top: -1rem;
@@ -147,10 +147,10 @@
   transition: all 0.2s ease;
   pointer-events: none;
   opacity: 0;
-  z-index: 10; /* FIXED: Replaced invalid z-10 attribute styling */
+  z-index: 10; 
 }
 
-/* Hover & Active Tooltip Visibility States */
+
 .mood-chart-column:hover .mood-chart-tooltip,
 .mood-chart-tooltip.tooltip-visible {
   opacity: 1;
@@ -158,7 +158,7 @@
   top: -1.5rem;
 }
 
-/* Insight Box Architecture */
+
 .mood-insight-box {
   display: flex;
   align-items: center;
@@ -180,7 +180,7 @@
   color: #374151;
 }
 
-/* Theme Utilities */
+
 .theme-charge {
   color: #16a34a;
 }

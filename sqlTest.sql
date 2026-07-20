@@ -1,5 +1,5 @@
 
--- Users Table (Populated via Clerk Webhook upon registration)
+
 CREATE TABLE users (
     id SERIAL PRIMARY KEY,
     clerk_id VARCHAR(255) UNIQUE NOT NULL,
@@ -7,7 +7,7 @@ CREATE TABLE users (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Daily Energy and Mood Logs
+
 CREATE TABLE energy_logs (
     id SERIAL PRIMARY KEY,
     user_id VARCHAR(255) REFERENCES users(clerk_id) ON DELETE CASCADE,
@@ -16,13 +16,13 @@ CREATE TABLE energy_logs (
     mood_score INT CHECK (mood_score BETWEEN 1 AND 10)
 );
 
--- Detailed Social Engagements
+
 CREATE TABLE social_interactions (
     id SERIAL PRIMARY KEY,
     user_id VARCHAR(255) REFERENCES users(clerk_id) ON DELETE CASCADE,
     interaction_timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     duration_minutes INT NOT NULL,
-    relationship_category VARCHAR(50) NOT NULL, -- 'Work', 'Family', etc.
+    relationship_category VARCHAR(50) NOT NULL, 
     custom_name VARCHAR(100) NULL,
     drain_score INT CHECK (drain_score BETWEEN -5 AND 5)
 );

@@ -5,25 +5,25 @@ import useDashboardStore from "./useDashboardStore";
 
 const BASE_API_URL = "http://localhost:3000/api/v1";
 
-/**
- * Helper to generate standardized authorization header configuration objects.
- */
+
+
+
 const getAuthConfig = (token) => ({
   headers: { Authorization: `Bearer ${token}` },
 });
 
 export const useLogStore = create((set, get) => ({
-  // --- STATE ---
+  
   energyLog: null,
   interactions: [],
   isLoading: false,
   error: null,
 
-  // --- ACTIONS ---
+  
 
-  /**
-   * Loads both baseline energy logs and interactions for the active day.
-   */
+  
+
+
   fetchDailyLogs: async (getToken) => {
     set({ isLoading: true, error: null });
     try {
@@ -45,9 +45,9 @@ export const useLogStore = create((set, get) => ({
     }
   },
 
-  /**
-   * Saves or updates the primary daily baseline energy levels.
-   */
+  
+
+
   saveBaseline: async (getToken, baselineData) => {
     set({ isLoading: true });
     try {
@@ -69,9 +69,9 @@ export const useLogStore = create((set, get) => ({
     }
   },
 
-  /**
-   * Appends a new social or work activity interaction entry.
-   */
+  
+
+
   addInteraction: async (getToken, interactionPayload) => {
     try {
       const token = await getToken();
@@ -93,9 +93,9 @@ export const useLogStore = create((set, get) => ({
     }
   },
 
-  /**
-   * Completely evicts an individual interaction by ID.
-   */
+  
+
+
   deleteInteraction: async (getToken, interactionId) => {
     try {
       const token = await getToken();

@@ -4,14 +4,14 @@ import axios from "axios";
 let toastTimeout = null;
 
 export const useUi = create((set, get) => ({
-  syncStatus: "idle", // "idle" | "syncing" | "success" | "failed"
+  syncStatus: "idle", 
   errorReason: null,
   visible: false,
-  status: "info", // 'success' | 'error' | 'info'
+  status: "info", 
   message: "",
 
   syncUserWithBackend: async (getToken, user) => {
-    // If we've already synced successfully, don't trigger it again
+    
     if (!user) return;
 
     set({ syncStatus: "syncing", errorReason: null });

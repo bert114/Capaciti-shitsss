@@ -9,12 +9,12 @@ import {
 
 const authorize = (requiredRole) => {
   return async (req, res, next) => {
-    // Step 27: Retrieve session token from Authorization Header
+    
     const sessionToken = getToken(req);
 
     console.log(sessionToken);
 
-    // Steps 30-33: Find and validate session active status
+    
     const sessionRecord = findAndValidateSession(
       sessionToken,
       req.user.role,

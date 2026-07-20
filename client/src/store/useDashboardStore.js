@@ -3,7 +3,7 @@ import axios from "axios";
 import { useUi } from "./uiStore.js";
 
 const useDashboardStore = create((set, get) => ({
-  // Data State
+  
   energy: {},
   energyFlux: {},
   energyLogs: {},
@@ -13,14 +13,14 @@ const useDashboardStore = create((set, get) => ({
   battery: 100,
   weeklyMood: [],
 
-  // Actions
+  
   fetchDashboardData: async (getToken) => {
     set({ fetchStatus: "loading", errorReason: null });
 
     try {
       const token = await getToken();
 
-      // Hits your endpoint with the Clerk Auth header
+      
       const response = await axios.get(
         `http://localhost:3000/api/v1/analytics/dashboard`,
         {
@@ -28,7 +28,7 @@ const useDashboardStore = create((set, get) => ({
         },
       );
 
-      // Destructures the separate arrays from your backend JSON response
+      
       const { energyLog, socialInteractions } = response.data;
 
       console.log(response.data);
@@ -70,7 +70,7 @@ const useDashboardStore = create((set, get) => ({
 
   setBattery: (battery) => set({ battery }),
 
-  // Clear data state on logout
+  
   resetDashboard: () =>
     set({
       energyLogs: [],

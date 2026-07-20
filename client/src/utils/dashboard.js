@@ -49,7 +49,7 @@ export const RELATIONSHIP_OPTIONS = [
   { label: "Partner", emoji: "❤️", value: "Partner" },
 ];
 
-// Mock database registry for client-side text auto-suggest matching
+
 export const HISTORIC_NAMES_SUGGESTIONS = [
   "Manager",
   "John Doe",

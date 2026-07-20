@@ -28,7 +28,7 @@ export default function App() {
     useDashboard();
 
   useEffect(() => {
-    // Guard clause: Make sure Clerk is fully loaded AND we have a valid user
+    
     if (!isLoaded || !userId) return;
 
     const initializeDashboardData = async () => {

@@ -12,7 +12,7 @@ const validateEnergyLog = (battery, mood) => {
     };
   }
   if (isNaN(moodNum) || moodNum < 1 || moodNum > 100) {
-    // Catching PRD boundaries
+    
     return {
       valid: false,
       message: "Mood score must be an integer between 1 and 10.",

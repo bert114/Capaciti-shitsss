@@ -27,7 +27,7 @@ const InteractionFields = () => {
         </p>
       </div>
 
-      {/* 1. Who was it with (relationship_category) */}
+      {}
       <div className="field-group">
         <label className="field-label">Who was it with? *</label>
         <div className="category-grid">
@@ -51,7 +51,7 @@ const InteractionFields = () => {
         )}
       </div>
 
-      {/* 2. Specifically who? & 3. How long did it last? */}
+      {}
       <div className="inline-row">
         <div className="field-group">
           <label className="field-label" htmlFor="custom_name">
@@ -66,7 +66,7 @@ const InteractionFields = () => {
             value={payload.custom_name ?? ""}
             onChange={(e) => changeValue(e, "custom_name")}
           />
-          {/* Native browser auto-suggest provider populated from database arrays */}
+          {}
           <datalist id="historic-names">
             {HISTORIC_NAMES_SUGGESTIONS.map((name) => (
               <option key={name} value={name} />
@@ -97,7 +97,7 @@ const InteractionFields = () => {
         </div>
       </div>
 
-      {/* 4. How did it affect their energy? (1-10 Scale) */}
+      {}
       <div className="field-group">
         <div className="slider-header">
           <label className="field-label" htmlFor="drain_score">

@@ -1,13 +1,13 @@
-// src/hooks/useBatteryTracker.js
+
 import { useState, useCallback } from "react";
 import { useBatteryTrackerStore } from "../store/useBatteryTrackerStore.js";
 
-/**
- * Custom operational hook encapsulating validation, calculation, and store synchronization.
- * Keeps presentational components pure and focused exclusively on UI layouts.
- */
+
+
+
+
 export const useBatteryTracker = () => {
-  // Fine-grained subscriptions acting as implicit shallow selectors
+  
   const batteryLogs = useBatteryTrackerStore((state) => state.batteryLogs);
   const currentBatteryLevel = useBatteryTrackerStore(
     (state) => state.currentBatteryLevel,
@@ -19,17 +19,17 @@ export const useBatteryTracker = () => {
 
   const [validationError, setValidationError] = useState("");
 
-  /**
-   * Processes, validates, and dispatches a user-submitted battery log.
-   * Uses guard clauses to ensure data integrity.
-   */
+  
+
+
+
   const handleLogSubmission = useCallback(
     (rawLevel, status, rawNotes = "") => {
       setValidationError("");
 
       const parsedLevel = parseInt(rawLevel, 10);
 
-      // Business Logic Guard Clauses
+      
       if (isNaN(parsedLevel)) {
         setValidationError("Battery percentage level is required.");
         return false;
@@ -50,7 +50,7 @@ export const useBatteryTracker = () => {
         return false;
       }
 
-      // Standardized Telemetry Model Definition
+      
       const telemetryPayload = {
         id: crypto.randomUUID(),
         level: parsedLevel,

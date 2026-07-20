@@ -24,7 +24,7 @@ function getToken(req) {
     : null;
 
   if (!sessionToken) {
-    return sendError(res, 401, "Unauthorized: No token provided"); // Steps 34-36 fallback
+    return sendError(res, 401, "Unauthorized: No token provided"); 
   }
 
   return sessionToken;
@@ -40,12 +40,12 @@ function findAndValidateSession(token, userRole, requiredRole = "user") {
   const sessionRecord = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET);
 
   if (!sessionRecord) {
-    return throwCreateError("Unauthorized: Session Expired / Invalid", 401); // Step 34 fallback
+    return throwCreateError("Unauthorized: Session Expired / Invalid", 401); 
   }
 
-  // Step 38: Authorize Role
+  
   if (!hasRequiredRole(userRole, requiredRole)) {
-    return throwCreateError("Forbidden: Access Denied", 403); // Steps 39-41 fallback
+    return throwCreateError("Forbidden: Access Denied", 403); 
   }
 
   return sessionRecord;

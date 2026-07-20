@@ -33,7 +33,7 @@ export default function MoodTrend() {
 
   return (
     <section className="glass-card layout-left-align">
-      {/* Header Section */}
+      {}
       <div className="mood-card-header">
         <div className="text-left">
           <h3 className="card-count">Mood Trend</h3>
@@ -54,30 +54,30 @@ export default function MoodTrend() {
         </div>
       </div>
 
-      {/* Chart Visualization Section */}
+      {}
       <div className="mood-chart-canvas">
         {weeklyMood.map((day, index) => (
           <div key={index} className="mood-chart-column group">
-            {/* Tooltip Badge */}
+            {}
             <div
               className={`mood-chart-tooltip ${day.isToday ? "tooltip-visible" : ""}`}
             >
               {convertToDisplayScore(day.moodScore)}
             </div>
 
-            {/* Dynamic Chart Bar */}
+            {}
             <div
               className={`mood-chart-bar ${day.isToday ? currentMoodConfig.bgModifierClass : "bar-inactive"}`}
               style={{ height: `${normalizeToPercentage(day.moodScore)}%` }}
             />
 
-            {/* X-Axis Day Labels */}
+            {}
             <span className="label-caps mt-2 text-[10px]">{day.day}</span>
           </div>
         ))}
       </div>
 
-      {/* Insight Section */}
+      {}
       <div className="mood-insight-box bg-charge theme-charge">
         <span
           className="material-symbols-outlined insight-icon"

@@ -12,7 +12,7 @@ export async function verigySigniture(req, res, next) {
 
   const userAccountFromClerk = await getUserAccount({ userId: auth.userId });
 
-  // 3. Attach the clean output to the request
+  
   req.user = userAccountFromClerk;
 
   console.log("taninga", userAccountFromClerk);

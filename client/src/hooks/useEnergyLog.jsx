@@ -11,7 +11,7 @@ export const useEnergyLog = () => {
   const [currentLog, setCurrentLog] = useState(null);
   const [logs, setLogs] = useState([]);
 
-  // CREATE / UPDATE: Submit or update daily log
+  
   const submitLog = useCallback(async (payload, refresh = null) => {
     setLoading(true);
     setError(null);
@@ -33,7 +33,7 @@ export const useEnergyLog = () => {
     }
   }, []);
 
-  // READ: Fetch all logs for the authenticated user
+  
   const fetchLogs = useCallback(async () => {
     setLoading(true);
     setError(null);
@@ -48,7 +48,7 @@ export const useEnergyLog = () => {
     }
   }, []);
 
-  // READ: Fetch a single log by date (YYYY-MM-DD)
+  
   const fetchLogByDate = useCallback(async (date) => {
     setLoading(true);
     setError(null);
@@ -58,7 +58,7 @@ export const useEnergyLog = () => {
       return response.data.data;
     } catch (err) {
       if (err.response?.status === 404) {
-        setCurrentLog(null); // No log entry for this day yet (graceful fallback)
+        setCurrentLog(null); 
         return null;
       }
       const serverError = err.response?.data?.error || "Failed to fetch log";
@@ -68,7 +68,7 @@ export const useEnergyLog = () => {
     }
   }, []);
 
-  // DELETE: Remove a log entry
+  
   const deleteLog = useCallback(
     async (date) => {
       setLoading(true);

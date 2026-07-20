@@ -12,8 +12,8 @@ export const inserInteraction = async (req, res) => {
       drain_score,
     } = req.body;
     const sql = `
-      INSERT INTO social_interactions (user_id, duration_minutes, relationship_category, custom_name, drain_score)
-      VALUES ($1, $2, $3, $4, $5)
+      INSERT INTO social_interactions (user_id, duration_minutes, relationship_category, custom_name, drain_score, date)
+      VALUES ($1, $2, $3, $4, $5, CURRENT_DATE)
       RETURNING *;
     `;
     const result = await query(sql, [

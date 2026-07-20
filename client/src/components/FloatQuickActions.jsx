@@ -3,7 +3,7 @@ import { MessageCircle, ScanFace } from "lucide-react";
 import { dispatchModalTrigger } from "../utils/dashboard.js";
 
 export default function FloatQuickActions() {
-  // Utility function to dispatch a clean custom global event
+  
 
   const actions = [
     {
@@ -64,7 +64,7 @@ export default function FloatQuickActions() {
 
   return (
     <nav className="radial-nav-container">
-      {/* Main Trigger Button */}
+      {}
       <button type="button" className="nav-trigger" aria-label="Toggle Menu">
         <svg
           className="icon-trigger"
@@ -81,7 +81,7 @@ export default function FloatQuickActions() {
         </svg>
       </button>
 
-      {/* Floating Sub-menu Items Wrapper */}
+      {}
       <div className="nav-menu-wrapper">
         {actions.map((action, index) => (
           <button

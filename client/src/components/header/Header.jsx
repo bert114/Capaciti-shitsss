@@ -23,9 +23,9 @@ const AppHeader = () => {
       </div>
 
       <div className="app-header__actions">
-        {/* State 1: User is Logged Out */}
+        {}
         <SignedOut>
-          {/* Explicitly mapping fallback URLs stops the auto-signin loop during registration */}
+          {}
           <SignInButton mode="modal" signUpUrl="/sign-up">
             <button className="auth-btn auth-btn--login">Sign In</button>
           </SignInButton>
@@ -35,7 +35,7 @@ const AppHeader = () => {
           </SignUpButton>
         </SignedOut>
 
-        {/* State 2: User is Logged In */}
+        {}
         <SignedIn>
           <UserButton showName={false} afterSignOutUrl="/" />
         </SignedIn>

@@ -1,4 +1,4 @@
-// components/SyncGateway.jsx
+
 import React, { useEffect } from "react";
 import { useAuth, useUser, SignOutButton } from "@clerk/clerk-react";
 import LoadingSpinner from "./mini/LoadingSpinner.jsx";
@@ -19,7 +19,7 @@ export default function SyncGateway({ children }) {
     }
   }, [isUserLoaded, user, getToken, syncStatus, syncUserWithBackend]);
 
-  // 1. Still syncing with PostgreSQL
+  
   if (syncStatus === "syncing" || syncStatus === "idle") {
     return (
       <div className="loading-fullscreen">
@@ -28,7 +28,7 @@ export default function SyncGateway({ children }) {
     );
   }
 
-  // 2. Security Failure: Render lockdown UI instead of the dashboard grid
+  
   if (syncStatus === "failed") {
     return (
       <div className="emergency-fallback-container">
@@ -56,6 +56,6 @@ export default function SyncGateway({ children }) {
     );
   }
 
-  // 3. Success: Render children safely
+  
   return children;
 }

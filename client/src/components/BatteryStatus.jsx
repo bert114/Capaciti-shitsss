@@ -3,7 +3,7 @@ import { Heart, ShieldCheck } from "lucide-react";
 import { useEnergyStore } from "../store/useEnergyStore.js";
 import useDashboardStore from "../store/useDashboardStore.js";
 
-// --- SUB-COMPONENTS ---
+
 
 const EnergyDisplay = ({ batteryPercentage }) => (
   <div className="battery-card__display">
@@ -34,7 +34,7 @@ const MetricBadge = ({ icon: Icon, modifierClass, label, value }) => (
   </span>
 );
 
-// --- MAIN COMPONENT ---
+
 export default function BatteryStatus() {
   const battery = useDashboardStore((state) => state.energy.current_battery);
   const mood = useEnergyStore((state) => state.mood);

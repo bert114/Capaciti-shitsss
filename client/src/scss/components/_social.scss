@@ -1,4 +1,4 @@
-/* Layout & Grid Setup */
+
 .space-y-gutter > * + * {
   margin-top: 1.5rem;
 }
@@ -28,7 +28,7 @@
   }
 }
 
-/* Card Styling */
+
 .glass-card {
   background: rgba(255, 255, 255, 0.75);
   backdrop-filter: blur(12px);
@@ -43,7 +43,7 @@
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
 }
 
-/* Centered Icon Container */
+
 .icon-circle {
   display: flex;
   align-items: center;
@@ -54,7 +54,7 @@
   flex-shrink: 0;
 }
 
-/* Forces Lucide SVGs to scale and align inside the circle wrapper */
+
 .icon-circle svg {
   width: 1.35rem;
   height: 1.35rem;
@@ -75,7 +75,7 @@
   margin-top: auto;
 }
 
-/* Dynamic State Themes: Positive Impact (Life-Giving) */
+
 .theme-charge {
   color: #16a34a;
 }
@@ -83,7 +83,7 @@
   background-color: #f0fdf4;
 }
 
-/* Dynamic State Themes: Negative Impact (High Drain) */
+
 .theme-drain {
   color: #dc2626;
 }
@@ -91,7 +91,7 @@
   background-color: #fef2f2;
 }
 
-/* Dynamic State Themes: Baseline Impact (Neutral Fallback) */
+
 .theme-neutral {
   color: #374151;
 }

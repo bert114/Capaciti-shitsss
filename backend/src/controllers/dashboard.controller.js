@@ -1,3 +1,4 @@
+import { getFormattedDate } from "../../../client/src/utils/date.js";
 import { query } from "../config/db.js";
 import { getWeeklySocialMoodData } from "../services/socialMood.js";
 import { formatWeeklyMood } from "../utils/socialMood.js";
@@ -6,7 +7,6 @@ export const getUserLogs = async (req, res) => {
   const clerkId = req.user.clerkId;
 
   try {
-    // Fetch high-level summary for today
     const energyQuery = `
       SELECT id, current_battery, mood_score, log_date 
       FROM energy_logs 
@@ -14,7 +14,6 @@ export const getUserLogs = async (req, res) => {
     `;
     const energyResult = await query(energyQuery, [clerkId]);
 
-    // Fetch detailed interactions for today
     const interactionQuery = `
       SELECT id, duration_minutes, relationship_category, custom_name, drain_score, interaction_timestamp
       FROM social_interactions
@@ -76,7 +75,7 @@ export const getWeeklySocialMood = async (req, res) => {
 
     return res.status(200).json(formatedWeek);
   } catch (error) {
-    console.error("Error fetching weekly social mood metrics:", error);
+    console.log("Error fetching weekly social mood metrics:", error);
     return res.status(500).json({ error: "Internal server error" });
   }
 };
