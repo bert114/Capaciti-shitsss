@@ -1,13 +1,17 @@
 import { apiClient } from "../api/axiosClient";
+import { displayErrorToast, displaySuccessToast } from "../utils/toast";
 
 async function insertLogs(logs) {
   try {
     const res = await apiClient.post("/interactions", { ...logs });
 
+    displaySuccessToast({ message: "added a new interaction", type: "modal" });
+
     return { success: true, response: res.data };
   } catch (error) {
     const message =
       error.response.data.message || error.message || "server error";
+    displayErrorToast({ message: error.message });
 
     return { success: false, response: { message } };
   }

@@ -2,6 +2,7 @@ import { useState, useCallback } from "react";
 import { apiClient } from "../api/axiosClient.js";
 import { dispatchModalTrigger, toast } from "../utils/dashboard.js";
 import { updateEnergy, upsertEnergy } from "../services/energy.js";
+import { displayErrorToast, displaySuccessToast } from "../utils/toast.js";
 
 const ENDPOINT = "/logs/energy";
 
@@ -11,29 +12,28 @@ export const useEnergyLog = () => {
   const [currentLog, setCurrentLog] = useState(null);
   const [logs, setLogs] = useState([]);
 
-  
   const submitLog = useCallback(async (payload, refresh = null) => {
     setLoading(true);
     setError(null);
     try {
       const res = await upsertEnergy(payload);
 
+      displaySuccessToast({ message: "mood updated", type: "modal" });
+
       setCurrentLog(res);
-      dispatchModalTrigger("close");
       updateEnergy(res.current_battery);
+
       await refresh();
-      toast("mood and energy successfully updated");
     } catch (err) {
-      const serverError = err.response?.data?.error || "Failed to submit log";
-      setError(serverError);
-      toast(err.message, "error");
-      throw new Error(serverError);
+      // const serverError = err.response?.data?.error || "Failed to submit log";
+      // setError(serverError);
+
+      displayErrorToast({ message: err.message });
     } finally {
       setLoading(false);
     }
   }, []);
 
-  
   const fetchLogs = useCallback(async () => {
     setLoading(true);
     setError(null);
@@ -48,7 +48,6 @@ export const useEnergyLog = () => {
     }
   }, []);
 
-  
   const fetchLogByDate = useCallback(async (date) => {
     setLoading(true);
     setError(null);
@@ -58,7 +57,7 @@ export const useEnergyLog = () => {
       return response.data.data;
     } catch (err) {
       if (err.response?.status === 404) {
-        setCurrentLog(null); 
+        setCurrentLog(null);
         return null;
       }
       const serverError = err.response?.data?.error || "Failed to fetch log";
@@ -68,7 +67,6 @@ export const useEnergyLog = () => {
     }
   }, []);
 
-  
   const deleteLog = useCallback(
     async (date) => {
       setLoading(true);

@@ -1,6 +1,7 @@
 import { apiClient } from "../api/axiosClient.js";
 import useDashboardStore from "../store/useDashboardStore.js";
 import { getFormattedDate } from "../utils/date.js";
+import { displayErrorToast, displaySuccessToast } from "../utils/toast.js";
 
 export const fetchWeeklySocialMood = async () => {
   try {
@@ -43,8 +44,10 @@ export const getEnergyFlux = async () => {
     const res = await apiClient.get(`/analytics/dashboard/energyFlux`);
 
     setEnergyFlux(res.data.energyFlux);
+
     return res.data.energyFlux;
   } catch (error) {
+    displayErrorToast({ message: error.message });
     return false;
   }
 };

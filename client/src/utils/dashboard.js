@@ -43,12 +43,11 @@ export const validateFields = (payload, setErrors) => {
 };
 
 export const RELATIONSHIP_OPTIONS = [
-  { label: "Work", emoji: "🏢", value: "Work" },
-  { label: "Family", emoji: "🏠", value: "Family" },
-  { label: "Friends", emoji: "👥", value: "Friends" },
-  { label: "Partner", emoji: "❤️", value: "Partner" },
+  { label: "Work", emoji: "", value: "Work" },
+  { label: "Family", emoji: "", value: "Family" },
+  { label: "Friends", emoji: "", value: "Friends" },
+  { label: "Partner", emoji: "", value: "Partner" },
 ];
-
 
 export const HISTORIC_NAMES_SUGGESTIONS = [
   "Manager",

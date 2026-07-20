@@ -8,6 +8,9 @@ import SocialInteractionModal from "../components/LogForm.jsx";
 import MinimalModal from "../components/LogForm.jsx";
 import InteractionFields from "../components/InteractionFields.jsx";
 import DailyCheckInModal from "../components/UpdateStats.jsx";
+import { useUi } from "../store/uiStore.js";
+import LoadingSpinner from "../components/mini/LoadingSpinner.jsx";
+import { useUser } from "@clerk/clerk-react";
 
 function Dashboard() {
   const { activeModal } = useDashboard();

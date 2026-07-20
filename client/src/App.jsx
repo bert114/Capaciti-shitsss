@@ -8,6 +8,9 @@ import injectAuthTokenProvider from "./api/axiosClient.js";
 import ToastNotification from "./components/ToastNotification.jsx";
 import { fetchWeeklySocialMood } from "./services/dashboard.js";
 import useDashboard from "./hooks/useDashboard.jsx";
+import { setLoading } from "./utils/ui.js";
+import { useUi } from "./store/uiStore.js";
+import LoadingSpinner from "./components/mini/LoadingSpinner.jsx";
 
 const router = createBrowserRouter([
   {
@@ -27,24 +30,34 @@ export default function App() {
   const { getWeeklyMood, getEnergyByDate, getInteractionAnalysis } =
     useDashboard();
 
+  const loading = useUi((state) => state.loading);
+
   useEffect(() => {
-    
     if (!isLoaded || !userId) return;
 
     const initializeDashboardData = async () => {
+      setLoading();
       try {
         injectAuthTokenProvider(getToken);
 
-        await getWeeklyMood();
-        await getEnergyByDate();
-        await getInteractionAnalysis();
+        const [mood, energy, interactions] = await Promise.all([
+          getWeeklyMood(),
+          getEnergyByDate(),
+          getInteractionAnalysis(),
+        ]);
       } catch (error) {
         console.error("Initialization error:", error);
+      } finally {
+        setLoading(false);
       }
     };
 
     initializeDashboardData();
   }, [isLoaded, userId, getToken, getWeeklyMood]);
+
+  if (loading) {
+    return <LoadingSpinner />;
+  }
 
   return (
     <>

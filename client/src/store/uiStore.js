@@ -4,14 +4,16 @@ import axios from "axios";
 let toastTimeout = null;
 
 export const useUi = create((set, get) => ({
-  syncStatus: "idle", 
+  syncStatus: "idle",
   errorReason: null,
   visible: false,
-  status: "info", 
+  status: "info",
   message: "",
+  loading: false,
+
+  setLoading: (loading) => set({ loading }),
 
   syncUserWithBackend: async (getToken, user) => {
-    
     if (!user) return;
 
     set({ syncStatus: "syncing", errorReason: null });

@@ -30,15 +30,7 @@ function useInteractionHooks() {
 
     const { success, response } = await insertLogs(payload);
 
-    let state = success ? "success" : "error";
-
     await getEnergyFlux();
-
-    if (success) {
-      dispatchModalTrigger("close");
-    }
-
-    showToast(response.message, state);
   };
 
   const currentEnergyMeta = getEnergyAnalysisMetadata(payload.drainScore);
