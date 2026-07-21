@@ -1,27 +1,37 @@
+/* ==========================================================================
+   BOTANICAL GARDEN - MODAL & FORM CONTROLS
+   ========================================================================== */
 
-
+/* --- Modal Container --- */
 .modal-container {
   width: 100%;
   max-width: 28rem;
   overflow: hidden;
-  background-color: #0f172a;
-  border: 1px solid #1e293b;
-  border-radius: 1rem;
+  background-color: var(--color-card-bg, #faf9f6); /* Warm Cream surface */
+  border: 1px solid var(--color-border, rgba(229, 231, 235, 0.8));
+  border-radius: var(--radius-xl, 1.25rem);
+  box-shadow: var(
+    --shadow-xl,
+    0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 8px 10px -6px rgba(0, 0, 0, 0.05)
+  );
 }
 
-
+/* --- Header --- */
 .modal-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1.5rem;
-  border-bottom: 1px solid #1e293b;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--color-border, rgba(229, 231, 235, 0.8));
+  background-color: rgba(255, 255, 255, 0.5);
 }
 
 .modal-title {
+  font-family: var(--font-family-header);
   font-size: 1.25rem;
-  font-weight: 600;
-  color: #f8fafc;
+  font-weight: 700;
+  color: var(--color-fern-dark, #1c352d);
   margin: 0;
 }
 
@@ -29,28 +39,28 @@
   background: transparent;
   border: none;
   cursor: pointer;
-  padding: 0.25rem;
-  border-radius: 0.5rem;
-  color: #94a3b8;
+  padding: 0.375rem;
+  border-radius: var(--radius-md, 0.5rem);
+  color: var(--color-text-muted, #6b7280);
   display: flex;
   align-items: center;
   justify-content: center;
   transition:
-    color 0.2s,
-    background-color 0.2s;
+    color 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .modal-close-btn:hover {
-  color: #e2e8f0;
-  background-color: #1e293b;
+  color: var(--color-fern-dark, #1c352d);
+  background-color: var(--color-charge-bg, #eaf1ec);
 }
 
-
+/* --- Form Body --- */
 .modal-form {
   padding: 1.5rem;
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1.75rem;
 }
 
 .slider-section {
@@ -66,62 +76,85 @@
 }
 
 .slider-label {
+  font-family: var(--font-family-body);
   font-size: 0.875rem;
-  font-weight: 500;
-  color: #cbd5e1;
+  font-weight: 600;
+  color: var(--color-fern-dark, #1c352d);
 }
 
 .counter-large {
+  font-family: var(--font-family-header);
   font-size: 1.5rem;
   font-weight: 700;
-  color: #34d399;
+  color: var(--color-fern-green, #2d5a27);
   letter-spacing: -0.025em;
 }
 
 .counter-label-small {
   font-size: 0.75rem;
-  font-weight: 400;
-  color: #94a3b8;
+  font-weight: 500;
+  color: var(--color-text-muted, #6b7280);
 }
 
 .counter-mood-text {
   font-size: 0.875rem;
-  font-weight: 500;
-  color: #94a3b8;
+  font-weight: 600;
+  color: var(--color-terracotta, #c85a32);
   margin-left: 0.25rem;
 }
 
+/* --- Range Slider Controls --- */
 .slider-input {
   width: 100%;
   height: 0.5rem;
-  background-color: #1e293b;
-  border-radius: 0.5rem;
+  background-color: var(--color-charge-bg, #eaf1ec);
+  border-radius: var(--radius-full, 9999px);
   appearance: none;
+  -webkit-appearance: none;
   cursor: pointer;
-  accent-color: #34d399;
+  accent-color: var(--color-fern-green, #2d5a27);
 }
 
 .slider-input:focus {
   outline: none;
 }
 
+/* Custom Slider Thumbs for webkit & firefox */
+.slider-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background-color: var(--color-fern-green, #2d5a27);
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  transition:
+    transform 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.slider-input::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  background-color: var(--color-fern-dark, #1c352d);
+}
+
 .slider-ticks {
   display: flex;
   justify-content: space-between;
-  font-size: 10px;
-  font-weight: 500;
-  color: #64748b;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--color-text-muted, #6b7280);
   padding: 0 0.25rem;
 }
 
-
+/* --- Footer & Actions --- */
 .modal-footer {
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 0.75rem;
-  padding-top: 1rem;
-  border-top: 1px solid #1e293b;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-border, rgba(229, 231, 235, 0.8));
 }
 
 .btn-cancel {
@@ -129,36 +162,41 @@
   border: none;
   cursor: pointer;
   padding: 0.5rem 1rem;
+  font-family: var(--font-family-body);
   font-size: 0.875rem;
-  font-weight: 500;
-  border-radius: 0.75rem;
-  color: #94a3b8;
+  font-weight: 600;
+  border-radius: var(--radius-md, 0.5rem);
+  color: var(--color-text-muted, #6b7280);
   transition:
-    color 0.2s,
-    background-color 0.2s;
+    color 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .btn-cancel:hover {
-  color: #e2e8f0;
-  background-color: #1e293b;
+  color: var(--color-fern-dark, #1c352d);
+  background-color: var(--color-neutral-bg, #fef5e8);
 }
 
 .btn-submit {
   border: none;
   cursor: pointer;
-  padding: 0.5rem 1.25rem;
+  padding: 0.625rem 1.25rem;
+  font-family: var(--font-family-body);
   font-size: 0.875rem;
   font-weight: 600;
-  border-radius: 0.75rem;
-  background-color: #10b981;
-  color: #020617;
-  box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.1);
-  transition: all 0.2s;
+  border-radius: var(--radius-md, 0.5rem);
+  background-color: var(--color-fern-green, #2d5a27);
+  color: #ffffff;
+  box-shadow: var(--shadow-sm, 0 1px 2px 0 rgba(0, 0, 0, 0.05));
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease,
+    box-shadow 0.2s ease;
 }
 
 .btn-submit:hover {
-  background-color: #34d399;
-  box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.2);
+  background-color: var(--color-fern-dark, #1c352d);
+  box-shadow: var(--shadow-md, 0 4px 6px -1px rgba(0, 0, 0, 0.1));
 }
 
 .btn-submit:active {

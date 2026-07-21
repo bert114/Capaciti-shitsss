@@ -1,18 +1,35 @@
+/* ==========================================================================
+   BOTANICAL GARDEN - EXTENDED VARIABLES
+   (Add these to your existing :root if not already present)
+   ========================================================================== */
+:root {
+  /* Soft Background Tints for Charge / Drain / Neutral */
+  --color-charge-bg: #eaf1ec; /* Soft Fern Tint */
+  --color-drain-bg: #f7ebe8; /* Soft Terracotta Tint */
+  --color-neutral-bg: #fef5e8; /* Soft Marigold Tint */
+}
 
+/* ==========================================================================
+   LAYOUT & TYPOGRAPHY UTILITIES
+   ========================================================================== */
 .space-y-gutter > * + * {
   margin-top: 1.5rem;
 }
 
 .headline-lg {
+  font-family: var(--font-family-header);
   font-size: 1.5rem;
-  font-weight: 600;
-  color: #111827;
+  font-weight: 700;
+  color: var(--color-fern-dark);
   margin-bottom: 1rem;
 }
 
 .interactions-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(
+    1,
+    minmax(0, 1fr)
+  ); /* Mobile first single-column */
   gap: 1.25rem;
 }
 
@@ -28,32 +45,48 @@
   }
 }
 
-
+/* ==========================================================================
+   GLASS CARD COMPONENT
+   ========================================================================== */
 .glass-card {
-  background: rgba(255, 255, 255, 0.75);
+  background: rgba(
+    250,
+    249,
+    246,
+    0.85
+  ); /* Cream Card surface with transparency */
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(229, 231, 235, 0.5);
-  border-radius: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
   padding: 1.5rem;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 0.75rem;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  box-shadow: var(--shadow-md);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
+.glass-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
 
+/* ==========================================================================
+   ICONS & METRICS
+   ========================================================================== */
 .icon-circle {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 2.75rem;
   height: 2.75rem;
-  border-radius: 9999px;
+  border-radius: var(--radius-full);
   flex-shrink: 0;
 }
-
 
 .icon-circle svg {
   width: 1.35rem;
@@ -62,39 +95,56 @@
 }
 
 .impact-metric {
+  font-family: var(--font-family-header);
   font-size: 1.25rem;
   font-weight: 700;
+  color: var(--color-fern-dark);
   margin-top: 0.25rem;
 }
 
 .status-badge {
+  font-family: var(--font-family-body);
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 700;
   padding: 0.25rem 0.625rem;
-  border-radius: 9999px;
+  border-radius: var(--radius-full);
   margin-top: auto;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
-
+/* ==========================================================================
+   INTERACTION STATES & THEMES
+   ========================================================================== */
+/* Charge State (Fern Green) */
 .theme-charge {
-  color: #16a34a;
+  color: var(--color-fern-green);
 }
 .bg-charge {
-  background-color: #f0fdf4;
+  background-color: var(--color-charge-bg);
+  color: var(--color-fern-dark);
 }
 
-
+/* Drain State (Terracotta) */
 .theme-drain {
-  color: #dc2626;
+  color: var(--color-terracotta);
 }
 .bg-drain {
-  background-color: #fef2f2;
+  background-color: var(--color-drain-bg);
+  color: var(--color-terracotta-dark);
 }
 
-
+/* Neutral State (Marigold Warmth) */
 .theme-neutral {
-  color: #374151;
+  color: var(--color-text-main);
 }
 .bg-neutral {
-  background-color: #f3f4f6;
+  background-color: var(--color-neutral-bg);
+  color: #8a5700;
+}
+
+.interactions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)) !important;
+  gap: 1.25rem;
 }
