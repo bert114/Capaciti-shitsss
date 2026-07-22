@@ -1,0 +1,70 @@
+@use "./global/config" as *;
+@use "./global/variables" as *;
+
+body {
+  // Typography Defaults
+  font-family: fontBody !important;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: $ocean-cream;
+
+  // Ocean Depths Surface
+  background-color: $ocean-navy;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+
+  // Smooth Font Rendering
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  // Highlight Text Color
+  ::selection {
+    background-color: $ocean-seafoam;
+    color: $ocean-navy;
+  }
+}
+
+// Global Scrollbar (Ocean Depths Accent)
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: $ocean-navy;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba($ocean-seafoam, 0.2);
+  border-radius: 4px;
+
+  &:hover {
+    background: rgba($ocean-seafoam, 0.4);
+  }
+}
+
+h1,
+h2,
+h3 {
+  font-family: fontHeader !important;
+}
+
+.flex {
+  display: flex;
+  gap: 1rem;
+  align-items: initial;
+
+  > * {
+    flex: 1;
+  }
+}
+
+section {
+  box-shadow:
+    rgba(0, 0, 0, 0.05) 0px 6px 24px 0px,
+    rgba(0, 0, 0, 0.08) 0px 0px 0px 1px !important;
+  padding: 2rem !important;
+  border-radius: 1rem;
+  background-color: rgb(246, 246, 246) !important;
+}

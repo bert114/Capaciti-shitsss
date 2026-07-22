@@ -11,6 +11,10 @@ import useDashboard from "./hooks/useDashboard.jsx";
 import { setLoading } from "./utils/ui.js";
 import { useUi } from "./store/uiStore.js";
 import LoadingSpinner from "./components/mini/LoadingSpinner.jsx";
+import AppHeader from "./components/header/header.jsx";
+import HeaderMain from "./components/HeaderMain.jsx";
+import AppSidebar from "./components/AppSidebar.jsx";
+import BatteryStatus from "./components/BatteryStatus.jsx";
 
 const router = createBrowserRouter([
   {
@@ -30,39 +34,42 @@ export default function App() {
   const { getWeeklyMood, getEnergyByDate, getInteractionAnalysis } =
     useDashboard();
 
-  const loading = useUi((state) => state.loading);
+  const loading = useUi(state => state.loading);
 
-  useEffect(() => {
-    if (!isLoaded || !userId) return;
+  // useEffect(() => {
+  //   if (!isLoaded || !userId) return;
 
-    const initializeDashboardData = async () => {
-      setLoading();
-      try {
-        injectAuthTokenProvider(getToken);
+  //   const initializeDashboardData = async () => {
+  //     setLoading();
+  //     try {
+  //       injectAuthTokenProvider(getToken);
 
-        const [mood, energy, interactions] = await Promise.all([
-          getWeeklyMood(),
-          getEnergyByDate(),
-          getInteractionAnalysis(),
-        ]);
-      } catch (error) {
-        console.error("Initialization error:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
+  //       const [mood, energy, interactions] = await Promise.all([
+  //         getWeeklyMood(),
+  //         getEnergyByDate(),
+  //         getInteractionAnalysis(),
+  //       ]);
+  //     } catch (error) {
+  //       console.error("Initialization error:", error);
+  //     } finally {
+  //       setLoading(false);
+  //     }
+  //   };
 
-    initializeDashboardData();
-  }, [isLoaded, userId, getToken, getWeeklyMood]);
+  //   initializeDashboardData();
+  // }, [isLoaded, userId, getToken, getWeeklyMood]);
 
-  if (loading) {
-    return <LoadingSpinner />;
-  }
+  // if (loading) {
+  //   return <LoadingSpinner />;
+  // }
 
   return (
     <>
-      <ToastNotification />
-      <RouterProvider router={router} />
+      <HeaderMain />
+      <div className="flex">
+        <AppSidebar />
+        <BatteryStatus />
+      </div>
     </>
   );
 }

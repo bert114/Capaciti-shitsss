@@ -1,87 +1,102 @@
+// :root {
+//   /* ==========================================================================
+//      1. COLOR PALETTE
+//      ========================================================================== */
+//   /* Primitive Brand Colors */
+//   --color-fern-green: #4a7c59;
+//   --color-marigold: #f9a620;
+//   --color-terracotta: #b7472a;
+//   --color-cream: #f5f3ed;
+
+//   /* Extended / Derived Neutrals & Tints */
+//   --color-fern-dark: #365c41;
+//   --color-fern-light: #eaf1ec;
+//   --color-terracotta-dark: #8e361f;
+//   --color-terracotta-light: #f7ebe8;
+//   --color-marigold-light: #fef5e8;
+//   --color-cream-card: #faf9f6;
+//   --color-text-main: #243328; /* Deep forest charcoal for soft high contrast */
+//   --color-text-muted: #5a6e60;
+
+//   /* Functional / Semantic Mappings */
+//   --color-bg-app: var(--color-cream);
+//   --color-bg-surface: var(--color-cream-card);
+//   --color-text-heading: var(--color-fern-dark);
+//   --color-text-body: var(--color-text-main);
+//   --color-brand-primary: var(--color-fern-green);
+//   --color-brand-accent: var(--color-marigold);
+//   --color-interactive: var(--color-terracotta);
+//   --color-interactive-hover: var(--color-terracotta-dark);
+
+//   /* Feedback & States */
+//   --color-border: rgba(74, 124, 89, 0.2);
+//   --color-focus-ring: var(--color-marigold);
+
+//   /* ==========================================================================
+//      2. TYPOGRAPHY
+//      ========================================================================== */
+//   /* Font Families */
+//   --font-family-body: "dejavuSans";
+//   --font-family-header: "dejavuSerif";
+
+//   /* Font Sizes (Modular Scale - Major Third: 1.25) */
+//   --font-size-xs: 0.75rem; /* 12px */
+//   --font-size-sm: 0.875rem; /* 14px */
+//   --font-size-base: 1rem; /* 16px */
+//   --font-size-lg: 1.25rem; /* 20px */
+//   --font-size-xl: 1.563rem; /* 25px */
+//   --font-size-2xl: 1.953rem; /* 31px */
+//   --font-size-3xl: 2.441rem; /* 39px */
+//   --font-size-4xl: 3.052rem; /* 49px */
+
+//   /* Font Weights */
+//   --font-weight-regular: 400;
+//   --font-weight-medium: 500;
+//   --font-weight-bold: 700;
+
+//   /* Line Heights */
+//   --line-height-tight: 1.2;
+//   --line-height-normal: 1.6;
+//   --line-height-relaxed: 1.8;
+
+//   /* ==========================================================================
+//      3. SPACING & ELEVATION
+//      ========================================================================== */
+//   --space-2xs: 0.25rem; /* 4px */
+//   --space-xs: 0.5rem; /* 8px */
+//   --space-sm: 0.75rem; /* 12px */
+//   --space-md: 1rem; /* 16px */
+//   --space-lg: 1.5rem; /* 24px */
+//   --space-xl: 2rem; /* 32px */
+//   --space-2xl: 3rem; /* 48px */
+//   --space-3xl: 4rem; /* 64px */
+
+//   /* Borders & Shadows */
+//   --radius-sm: 4px;
+//   --radius-md: 8px;
+//   --radius-lg: 16px;
+//   --radius-full: 9999px;
+
+//   --shadow-sm: 0 2px 4px rgba(74, 124, 89, 0.08);
+//   --shadow-md: 0 4px 12px rgba(74, 124, 89, 0.12);
+//   --shadow-lg: 0 8px 24px rgba(74, 124, 89, 0.15);
+
+//   /* Transitions */
+//   --transition-fast: 150ms ease-in-out;
+//   --transition-normal: 250ms ease-in-out;
+// }
+
+@font-face {
+  font-family: fontHeader;
+  src: url("../../assets/font/DejaVuSerif-Bold.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: fontBody;
+  src: url("../../assets/font/DejaVuSans.ttf") format("truetype");
+}
+
 :root {
-  /* ==========================================================================
-     1. COLOR PALETTE
-     ========================================================================== */
-  /* Primitive Brand Colors */
-  --color-fern-green: #4a7c59;
-  --color-marigold: #f9a620;
-  --color-terracotta: #b7472a;
-  --color-cream: #f5f3ed;
-
-  /* Extended / Derived Neutrals & Tints */
-  --color-fern-dark: #365c41;
-  --color-fern-light: #eaf1ec;
-  --color-terracotta-dark: #8e361f;
-  --color-terracotta-light: #f7ebe8;
-  --color-marigold-light: #fef5e8;
-  --color-cream-card: #faf9f6;
-  --color-text-main: #243328; /* Deep forest charcoal for soft high contrast */
-  --color-text-muted: #5a6e60;
-
-  /* Functional / Semantic Mappings */
-  --color-bg-app: var(--color-cream);
-  --color-bg-surface: var(--color-cream-card);
-  --color-text-heading: var(--color-fern-dark);
-  --color-text-body: var(--color-text-main);
-  --color-brand-primary: var(--color-fern-green);
-  --color-brand-accent: var(--color-marigold);
-  --color-interactive: var(--color-terracotta);
-  --color-interactive-hover: var(--color-terracotta-dark);
-
-  /* Feedback & States */
-  --color-border: rgba(74, 124, 89, 0.2);
-  --color-focus-ring: var(--color-marigold);
-
-  /* ==========================================================================
-     2. TYPOGRAPHY
-     ========================================================================== */
-  /* Font Families */
-  --font-family-header: "DejaVu Serif", Georgia, "Times New Roman", serif;
-  --font-family-body: "DejaVu Sans", Arial, Helvetica, sans-serif;
-
-  /* Font Sizes (Modular Scale - Major Third: 1.25) */
-  --font-size-xs: 0.75rem; /* 12px */
-  --font-size-sm: 0.875rem; /* 14px */
-  --font-size-base: 1rem; /* 16px */
-  --font-size-lg: 1.25rem; /* 20px */
-  --font-size-xl: 1.563rem; /* 25px */
-  --font-size-2xl: 1.953rem; /* 31px */
-  --font-size-3xl: 2.441rem; /* 39px */
-  --font-size-4xl: 3.052rem; /* 49px */
-
-  /* Font Weights */
-  --font-weight-regular: 400;
-  --font-weight-medium: 500;
-  --font-weight-bold: 700;
-
-  /* Line Heights */
-  --line-height-tight: 1.2;
-  --line-height-normal: 1.6;
-  --line-height-relaxed: 1.8;
-
-  /* ==========================================================================
-     3. SPACING & ELEVATION
-     ========================================================================== */
-  --space-2xs: 0.25rem; /* 4px */
-  --space-xs: 0.5rem; /* 8px */
-  --space-sm: 0.75rem; /* 12px */
-  --space-md: 1rem; /* 16px */
-  --space-lg: 1.5rem; /* 24px */
-  --space-xl: 2rem; /* 32px */
-  --space-2xl: 3rem; /* 48px */
-  --space-3xl: 4rem; /* 64px */
-
-  /* Borders & Shadows */
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 16px;
-  --radius-full: 9999px;
-
-  --shadow-sm: 0 2px 4px rgba(74, 124, 89, 0.08);
-  --shadow-md: 0 4px 12px rgba(74, 124, 89, 0.12);
-  --shadow-lg: 0 8px 24px rgba(74, 124, 89, 0.15);
-
-  /* Transitions */
-  --transition-fast: 150ms ease-in-out;
-  --transition-normal: 250ms ease-in-out;
+  --font-body: fontBody;
+  --font-header: fontHeader;
 }

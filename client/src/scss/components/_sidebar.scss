@@ -1,0 +1,220 @@
+@use "../global/config" as *;
+
+.app-sidebar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 260px;
+  height: calc(100vh - 65px); // Assuming header height is ~65px
+  background-color: rgba($ocean-navy, 0.95);
+  border-right: 1px solid rgba($ocean-seafoam, 0.12);
+  padding: 1.25rem 0.875rem;
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+
+  // COLLAPSED STATE
+  &--collapsed {
+    width: 72px;
+
+    .app-sidebar__section-title,
+    .app-sidebar__label,
+    .app-sidebar__badge,
+    .app-sidebar__user-info {
+      opacity: 0;
+      pointer-events: none;
+      display: none;
+    }
+
+    .app-sidebar__footer {
+      justify-content: center;
+      padding: 0.75rem 0;
+    }
+
+    .app-sidebar__user {
+      display: none;
+    }
+  }
+
+  // TOGGLE BUTTON
+  &__toggle {
+    position: absolute;
+    top: 1.25rem;
+    right: -12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    background-color: $ocean-navy-light;
+    border: 1px solid rgba($ocean-seafoam, 0.25);
+    border-radius: 50%;
+    color: $ocean-seafoam;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background-color: $ocean-teal;
+      color: $ocean-cream;
+      border-color: $ocean-teal;
+      box-shadow: var(--shadow-glow);
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  // NAVIGATION GROUPS
+  &__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  &__section-title {
+    font-family: var(--font-header);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba($ocean-seafoam, 0.5);
+    padding: 0 0.75rem;
+    transition: opacity 0.2s ease;
+  }
+
+  &__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 0.625rem 0.75rem;
+    border-radius: 10px;
+    color: rgba($ocean-cream, 0.75);
+    text-decoration: none;
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+
+    &:hover {
+      color: $ocean-cream;
+      background-color: rgba($ocean-seafoam, 0.08);
+    }
+
+    // ACTIVE LINK HIGHLIGHT
+    &--active {
+      color: $ocean-seafoam;
+      background-color: rgba($ocean-teal, 0.15);
+      border: 1px solid rgba($ocean-teal, 0.3);
+      font-weight: 600;
+
+      .app-sidebar__icon {
+        color: $ocean-seafoam;
+      }
+    }
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    color: rgba($ocean-seafoam, 0.6);
+    transition: color 0.2s ease;
+  }
+
+  &__label {
+    white-space: nowrap;
+    flex-grow: 1;
+  }
+
+  &__badge {
+    font-family: var(--font-header);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.15rem 0.45rem;
+    border-radius: 12px;
+    background-color: rgba($ocean-teal, 0.2);
+    color: $ocean-teal;
+    border: 1px solid rgba($ocean-teal, 0.3);
+  }
+
+  // FOOTER USER CARD
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem;
+    background-color: rgba($ocean-navy-light, 0.5);
+    border: 1px solid rgba($ocean-seafoam, 0.1);
+    border-radius: 12px;
+    gap: 0.5rem;
+  }
+
+  &__user {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-width: 0;
+  }
+
+  &__avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba($ocean-seafoam, 0.3);
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  &__user-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__user-name {
+    font-family: var(--font-header);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: $ocean-cream;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__user-email {
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    color: rgba($ocean-cream, 0.5);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__logout-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: rgba($ocean-cream, 0.5);
+    cursor: pointer;
+    padding: 0.35rem;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+
+    &:hover {
+      color: $ocean-red;
+      background-color: rgba($ocean-red, 0.15);
+    }
+  }
+}

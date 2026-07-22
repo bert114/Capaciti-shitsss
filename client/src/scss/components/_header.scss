@@ -1,77 +1,265 @@
-/* ==========================================================================
-   APP CONTAINER & HEADER
-   ========================================================================== */
-.app-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 1rem 2rem;
-  font-family: var(--font-family-body);
-}
+@use "../global/config" as *;
 
 .app-header {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: center;
-  padding: 1.5rem;
-  border-bottom: 1px solid var(--color-border);
-  margin-bottom: 2rem;
+  gap: 1.5rem;
+  padding: 0.875rem 2rem;
+  background-color: rgba($ocean-navy, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba($ocean-seafoam, 0.12);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+
+  // Branding Section
+  &__branding {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-shrink: 0;
+  }
+
+  &__logo-group {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    text-decoration: none;
+  }
+
+  &__logo-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background-color: rgba($ocean-teal, 0.18);
+    color: $ocean-teal;
+    border: 1px solid rgba($ocean-teal, 0.35);
+  }
+
+  &__logo-pulse {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 8px;
+    height: 8px;
+    background-color: $ocean-seafoam;
+    border-radius: 50%;
+    box-shadow: 0 0 8px $ocean-seafoam;
+  }
+
+  &__title {
+    font-family: var(--font-header);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: $ocean-cream;
+    letter-spacing: -0.02em;
+  }
+
+  &__divider {
+    width: 1px;
+    height: 20px;
+    background-color: rgba($ocean-seafoam, 0.15);
+
+    @media (max-width: 768px) {
+      display: none;
+    }
+  }
+
+  // Welcome Pill
+  &__welcome-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.875rem;
+    border-radius: 20px;
+    background-color: rgba($ocean-navy-light, 0.6);
+    border: 1px solid rgba($ocean-seafoam, 0.12);
+
+    @media (max-width: 768px) {
+      display: none;
+    }
+  }
+
+  &__sparkle-icon {
+    color: $ocean-seafoam;
+  }
+
+  &__welcome {
+    font-family: var(--font-body);
+    font-size: 0.825rem;
+    color: rgba($ocean-cream, 0.85);
+
+    strong {
+      color: $ocean-seafoam;
+      font-weight: 600;
+    }
+  }
+
+  &__date-dot {
+    color: rgba($ocean-cream, 0.3);
+    font-size: 0.75rem;
+  }
+
+  &__date {
+    font-family: var(--font-body);
+    font-size: 0.775rem;
+    color: rgba($ocean-cream, 0.5);
+  }
+
+  // Center Search
+  &__search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    max-width: 320px;
+    width: 100%;
+
+    @media (max-width: 900px) {
+      display: none; // Hide search on smaller screens
+    }
+  }
+
+  &__search-icon {
+    position: absolute;
+    left: 0.75rem;
+    color: rgba($ocean-seafoam, 0.6);
+    pointer-events: none;
+  }
+
+  &__search-input {
+    width: 100%;
+    padding: 0.45rem 2.25rem 0.45rem 2.25rem;
+    background-color: rgba($ocean-navy-light, 0.5);
+    border: 1px solid rgba($ocean-seafoam, 0.15);
+    border-radius: 20px;
+    font-family: var(--font-body);
+    font-size: 0.825rem;
+    color: $ocean-cream;
+    outline: none;
+    transition: all 0.2s ease;
+
+    &::placeholder {
+      color: rgba($ocean-cream, 0.4);
+    }
+
+    &:focus {
+      border-color: $ocean-seafoam;
+      background-color: rgba($ocean-navy-light, 0.8);
+      box-shadow: 0 0 12px rgba(168, 218, 220, 0.15);
+    }
+  }
+
+  &__search-shortcut {
+    position: absolute;
+    right: 0.625rem;
+    padding: 0.1rem 0.4rem;
+    font-family: var(--font-body);
+    font-size: 0.675rem;
+    color: rgba($ocean-cream, 0.5);
+    background-color: rgba($ocean-navy, 0.6);
+    border: 1px solid rgba($ocean-seafoam, 0.15);
+    border-radius: 6px;
+    pointer-events: none;
+  }
+
+  // Actions Section
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    flex-shrink: 0;
+  }
+
+  &__energy-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.75rem;
+    background-color: rgba($ocean-teal, 0.12);
+    border: 1px solid rgba($ocean-teal, 0.3);
+    border-radius: 20px;
+    color: $ocean-teal;
+    font-family: var(--font-header);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  &__zap-icon {
+    color: $ocean-teal;
+  }
+
+  &__icon-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background-color: rgba($ocean-navy-light, 0.5);
+    border: 1px solid rgba($ocean-seafoam, 0.15);
+    border-radius: 10px;
+    color: rgba($ocean-cream, 0.8);
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      color: $ocean-seafoam;
+      border-color: rgba($ocean-seafoam, 0.3);
+      background-color: rgba($ocean-navy-light, 0.9);
+    }
+  }
+
+  &__notif-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 6px;
+    height: 6px;
+    background-color: $ocean-amber;
+    border-radius: 50%;
+  }
+
+  &__user-avatar-wrapper {
+    display: flex;
+    align-items: center;
+    padding: 2px;
+    border-radius: 50%;
+    border: 1px solid rgba($ocean-seafoam, 0.3);
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+
+    &:hover {
+      border-color: $ocean-seafoam;
+      box-shadow: var(--shadow-glow);
+    }
+  }
+
+  &__avatar-box {
+    width: 36px;
+    height: 36px;
+  }
 }
 
-.app-header__title {
-  font-family: var(--font-family-header);
-  font-size: 1.5rem;
-  font-weight: 700;
-  margin: 0;
-  color: var(--color-fern-dark);
-}
-
-.app-header__welcome {
-  font-size: 0.875rem;
-  color: var(--color-text-muted);
-}
-
-.app-header__actions {
-  display: flex;
-  gap: 0.75rem;
-  align-items: center;
-}
-
-/* Auth Buttons */
+// Auth Buttons
 .auth-btn {
-  padding: 0.5rem 1rem;
+  font-family: var(--font-header);
   font-size: 0.875rem;
   font-weight: 600;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  transition: all 0.2s ease;
-  font-family: var(--font-family-body);
-}
 
-.auth-btn--login {
-  background-color: transparent;
-  border: 1px solid var(--color-fern-green);
-  color: var(--color-fern-dark);
-}
+  &--login {
+    @include btn-secondary;
+    padding: 0.45rem 0.95rem;
+  }
 
-.auth-btn--login:hover {
-  background-color: var(--color-fern-light);
-}
-
-.auth-btn--register {
-  background-color: var(--color-terracotta);
-  border: 1px solid transparent;
-  color: #ffffff;
-}
-
-.auth-btn--register:hover {
-  background-color: var(--color-terracotta-dark);
-}
-
-.auth-fallback {
-  text-align: center;
-  padding: 4rem 2rem;
-  background-color: var(--color-cream-card);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  color: var(--color-text-muted);
+  &--register {
+    @include btn-primary;
+    padding: 0.45rem 0.95rem;
+  }
 }

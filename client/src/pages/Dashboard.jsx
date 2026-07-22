@@ -15,28 +15,7 @@ import { useUser } from "@clerk/clerk-react";
 function Dashboard() {
   const { activeModal } = useDashboard();
 
-  return (
-    <>
-      <BatteryStatus />
-      <div className="flex ">
-        <MoodTrend />
-        <SocialInteractions />
-      </div>
-      <FloatQuickActions />
-
-      {activeModal === "chat" && (
-        <MinimalModal>
-          <InteractionFields />
-        </MinimalModal>
-      )}
-
-      {activeModal === "mood" && (
-        <MinimalModal>
-          <DailyCheckInModal />
-        </MinimalModal>
-      )}
-    </>
-  );
+  return <></>;
 }
 
 export default Dashboard;

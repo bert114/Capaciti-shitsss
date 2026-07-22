@@ -1,0 +1,84 @@
+// ==========================================
+// OCEAN DEPTHS COLOR VARIABLES
+// ==========================================
+$ocean-navy: #1a2332;
+$ocean-teal: #2d8b8b;
+$ocean-seafoam: #a8dadc;
+$ocean-cream: #f1faee;
+
+$ocean-amber: #f4a261;
+$ocean-red: #e63946;
+$ocean-green: #2a9d8f;
+
+$ocean-navy-light: #222d3e;
+$ocean-border: rgba(168, 218, 220, 0.12);
+$ocean-border-hover: rgba(168, 218, 220, 0.28);
+
+// ==========================================
+// CSS ROOT TOKENS
+// ==========================================
+:root {
+  --font-header: font_header;
+  --font-body: font_body;
+  --radius-card: 16px;
+  --radius-btn: 12px;
+  --shadow-card: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --shadow-glow: 0 0 20px rgba(45, 139, 139, 0.2);
+}
+
+// ==========================================
+// SIMPLE MIXINS
+// ==========================================
+
+@mixin ocean-card {
+  background-color: rgba($ocean-navy, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid $ocean-border;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease;
+
+  &:hover {
+    border-color: $ocean-border-hover;
+  }
+}
+
+@mixin btn-primary {
+  background-color: $ocean-teal;
+  color: $ocean-cream;
+  font-family: var(--font-header);
+  border-radius: var(--radius-btn);
+  padding: 0.625rem 1.25rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+
+  &:hover {
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-1px);
+    opacity: 0.9;
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+@mixin btn-secondary {
+  background-color: transparent;
+  color: $ocean-seafoam;
+  font-family: var(--font-header);
+  border: 1px solid rgba($ocean-seafoam, 0.4);
+  border-radius: var(--radius-btn);
+  padding: 0.625rem 1.25rem;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+
+  &:hover {
+    background-color: rgba($ocean-seafoam, 0.1);
+    border-color: $ocean-seafoam;
+  }
+}
