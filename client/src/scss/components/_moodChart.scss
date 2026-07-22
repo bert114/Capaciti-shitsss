@@ -1,212 +1,206 @@
-/* ==========================================================================
-   BOTANICAL GARDEN - GLASS CARD & MOOD CHART
-   ========================================================================== */
+@use "../global/config" as *;
 
-/* --- Glass Surface Container --- */
-.glass-card {
-  background: rgba(
-    250,
-    249,
-    246,
-    0.85
-  ); /* Warm Cream base with backdrop blur */
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--color-border, rgba(74, 124, 89, 0.2));
-  border-radius: var(--radius-lg, 1.25rem);
-  padding: 1.5rem;
+.mood-chart-card {
+  @include ocean-card;
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  box-shadow: var(--shadow-md, 0 4px 6px -1px rgba(36, 51, 40, 0.08));
-}
-
-.layout-left-align {
-  text-align: left;
-}
-
-/* --- Card Header & Typography Utility Classes --- */
-.mood-card-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-}
-
-.text-left {
-  text-align: left;
-}
-
-.card-count {
-  font-family: var(--font-family-header);
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--color-fern-dark, #365c41);
-  margin: 0;
-}
-
-.mood-baseline-container {
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
-  text-align: right;
-}
-
-.label-caps {
-  font-family: var(--font-family-body);
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--color-text-muted, #5a6e60);
-  margin: 0;
-}
-
-.font-normal {
-  font-weight: 400;
-}
-.normal-case {
-  text-transform: none;
-}
-.font-bold {
-  font-weight: 700;
-}
-.text-gray-900 {
-  color: var(--color-fern-dark, #365c41);
-}
-.mt-1 {
-  margin-top: 0.25rem;
-}
-.mt-2 {
-  margin-top: 0.5rem;
-}
-.text-\[10px\] {
-  font-size: 10px;
-}
-
-/* --- Mood Chart Canvas & Columns --- */
-.mood-chart-canvas {
-  height: 11rem;
-  width: 100%;
-  display: flex;
-  align-items: flex-end;
-  gap: 0.75rem;
-  padding: 1.5rem 0.5rem 0.5rem 0.5rem;
-  border-bottom: 1px solid var(--color-border, rgba(74, 124, 89, 0.2));
-  box-sizing: border-box;
-}
-
-.mood-chart-column {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  height: 100%;
-  justify-content: flex-end;
+  padding: 1.5rem;
   position: relative;
+  overflow: hidden;
+
+  // Header Section
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  &__title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  &__title {
+    font-family: var(--font-header);
+    font-size: 1rem;
+    font-weight: 700;
+    color: $ocean-cream;
+    margin: 0;
+  }
+
+  &__subtitle {
+    font-family: var(--font-body);
+    font-size: 0.775rem;
+    color: rgba($ocean-cream, 0.5);
+  }
+
+  // Top-Right Score Pill
+  &__score-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.75rem;
+    background-color: rgba($ocean-navy-light, 0.7);
+    border: 1px solid rgba($ocean-seafoam, 0.15);
+    border-radius: 20px;
+  }
+
+  &__score-val {
+    font-family: var(--font-header);
+    font-size: 0.875rem;
+    font-weight: 800;
+    color: $ocean-cream;
+  }
+
+  &__score-label {
+    font-family: var(--font-header);
+    font-size: 0.725rem;
+    font-weight: 700;
+    color: $ocean-seafoam;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  // Chart Body Container
+  &__chart-container {
+    position: relative;
+    height: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-top: 1.5rem; // Space for floating badges
+  }
+
+  // Background Grid Lines
+  &__grid {
+    position: absolute;
+    inset: 0 0 1.75rem 0; // Leave space for bottom labels
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  &__grid-line {
+    width: 100%;
+    height: 1px;
+    background-color: rgba($ocean-seafoam, 0.06);
+
+    &:first-child {
+      border-top: 1px dashed rgba($ocean-seafoam, 0.12);
+      background: none;
+    }
+  }
+
+  // Columns Layout
+  &__bars {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.75rem;
+    height: 100%;
+    align-items: flex-end;
+  }
+
+  &__bar-column {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: flex-end;
+    gap: 0.625rem;
+  }
+
+  // Floating Indicator Badge above TODAY
+  &__today-badge {
+    position: absolute;
+    top: -1.75rem;
+    font-family: var(--font-header);
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: $ocean-navy;
+    background-color: $ocean-seafoam;
+    padding: 0.15rem 0.45rem;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(168, 218, 220, 0.4);
+    animation: badgePop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+    // Arrow pointing down to bar
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 4px solid $ocean-seafoam;
+    }
+  }
+
+  // Bar Track & Fill
+  &__bar-track {
+    position: relative;
+    width: 100%;
+    max-width: 28px;
+    height: calc(100% - 1.75rem);
+    background-color: rgba($ocean-navy-light, 0.5);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  &__bar-fill {
+    width: 100%;
+    background-color: rgba($ocean-seafoam, 0.25);
+    border-radius: 8px;
+    transition:
+      height 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 0.3s ease;
+
+    &:hover {
+      background-color: rgba($ocean-seafoam, 0.45);
+    }
+  }
+
+  // X-Axis Day Labels
+  &__day-label {
+    font-family: var(--font-header);
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: rgba($ocean-cream, 0.4);
+    letter-spacing: 0.05em;
+  }
+
+  // HIGH-LIGHTED STATE FOR TODAY
+  &__bar-column--today {
+    .mood-chart-card__bar-fill {
+      background-color: $ocean-seafoam;
+      box-shadow: 0 0 14px rgba(168, 218, 220, 0.4);
+    }
+
+    .mood-chart-card__day-label {
+      color: $ocean-seafoam;
+    }
+  }
 }
 
-.mood-chart-bar {
-  width: 100%;
-  max-width: 2.5rem;
-  border-top-left-radius: var(--radius-sm, 0.375rem);
-  border-top-right-radius: var(--radius-sm, 0.375rem);
-  transition: all 0.3s ease;
-  cursor: pointer;
-}
-
-/* --- Chart Bar States (Botanical Palette Mapping) --- */
-.bar-inactive {
-  background-color: var(--color-fern-light, #eaf1ec);
-}
-
-.bar-inactive:hover {
-  background-color: rgba(74, 124, 89, 0.25);
-}
-
-/* Excellent = Deep Fern Dark */
-.bar-excellent {
-  background-color: var(--color-fern-dark, #365c41);
-  box-shadow: 0 4px 12px rgba(54, 92, 65, 0.25);
-}
-
-/* Great = Rich Fern Green */
-.bar-great {
-  background-color: var(--color-fern-green, #4a7c59);
-  box-shadow: 0 4px 12px rgba(74, 124, 89, 0.25);
-}
-
-/* Good = Bright Marigold */
-.bar-good {
-  background-color: var(--color-marigold, #f9a620);
-  box-shadow: 0 4px 12px rgba(249, 166, 32, 0.25);
-}
-
-/* Low = Warm Terracotta */
-.bar-low {
-  background-color: var(--color-terracotta, #b7472a);
-  box-shadow: 0 4px 12px rgba(183, 71, 42, 0.25);
-}
-
-/* --- Tooltip Overlay --- */
-.mood-chart-tooltip {
-  position: absolute;
-  top: -1rem;
-  left: 50%;
-  transform: translateX(-50%) scale(0.95);
-  background-color: var(--color-fern-dark, #365c41);
-  color: #ffffff;
-  font-family: var(--font-family-body);
-  font-size: 10px;
-  font-weight: 700;
-  padding: 0.25rem 0.5rem;
-  border-radius: 0.25rem;
-  transition: all 0.2s ease;
-  pointer-events: none;
-  opacity: 0;
-  z-index: 10;
-  box-shadow: var(--shadow-sm);
-}
-
-.mood-chart-column:hover .mood-chart-tooltip,
-.mood-chart-tooltip.tooltip-visible {
-  opacity: 1;
-  transform: translateX(-50%) scale(1);
-  top: -1.5rem;
-}
-
-/* --- Insight Banner --- */
-.mood-insight-box {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 1rem;
-  border-radius: var(--radius-md, 0.75rem);
-}
-
-.insight-icon {
-  font-size: 1.25rem;
-}
-
-.insight-text {
-  font-family: var(--font-family-body);
-  font-size: 0.875rem;
-  margin: 0;
-}
-
-.text-gray-700 {
-  color: var(--color-text-main, #243328);
-}
-
-/* --- Theme Helpers --- */
-.theme-charge {
-  color: var(--color-fern-green, #4a7c59);
-}
-.bg-charge {
-  background-color: var(--color-fern-light, #eaf1ec);
-}
-
-.mood-chart-column {
-  background-color: rgba(0, 0, 0, 0.03); /* Subtle background track */
-  border-radius: var(--radius-sm);
+@keyframes badgePop {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

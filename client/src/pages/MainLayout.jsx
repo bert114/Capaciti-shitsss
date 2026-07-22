@@ -1,11 +1,11 @@
 import React from "react";
-import AppHeader from "../components/header/header.jsx";
 import { Outlet } from "react-router-dom";
+import HeaderMain from "../components/HeaderMain.jsx";
 
 function MainLayout() {
   return (
     <>
-      <AppHeader />
+      <HeaderMain />
       <Outlet />
     </>
   );
