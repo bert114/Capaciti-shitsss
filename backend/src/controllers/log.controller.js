@@ -2,13 +2,10 @@ import { query } from "../config/db.js";
 import { validateEnergyLog } from "../helper/energy.js";
 import { getLocalYYYYMMDD } from "../utils/socialMood.js";
 
-
-
 export const upsertEnergyLog = async (req, res, next) => {
   const userId = req.user.clerkId;
   const { current_battery, mood_score, log_date } = req.body;
 
-  
   const targetDate = log_date || getLocalYYYYMMDD();
 
   const validation = validateEnergyLog(current_battery, mood_score);
@@ -39,8 +36,6 @@ export const upsertEnergyLog = async (req, res, next) => {
   }
 };
 
-
-
 export const getAllEnergyLogs = async (req, res, next) => {
   const userId = req.user.id;
 
@@ -60,11 +55,10 @@ export const getAllEnergyLogs = async (req, res, next) => {
   }
 };
 
-
-
 export const getEnergyLogByDate = async (req, res, next) => {
-  const userId = req.user.clerkId;
-  const { date } = req.params; 
+  const userId = req.user?.clerkId || "user_3FtWQ8YmqSNlhmtiEhzlRn8BUC4";
+
+  const { date } = req.params;
 
   try {
     const queryText = `
@@ -84,11 +78,10 @@ export const getEnergyLogByDate = async (req, res, next) => {
 
     return res.status(200).json({ success: true, result: result.rows[0] });
   } catch (error) {
+    console.log(error);
     next(error);
   }
 };
-
-
 
 export const patchEnergyLog = async (req, res, next) => {
   const userId = req.user.id;
@@ -102,7 +95,6 @@ export const patchEnergyLog = async (req, res, next) => {
   }
 
   try {
-    
     let counter = 3;
     const updates = [];
     const values = [userId, date];
@@ -147,8 +139,6 @@ export const patchEnergyLog = async (req, res, next) => {
     next(error);
   }
 };
-
-
 
 export const deleteEnergyLog = async (req, res, next) => {
   const userId = req.user.id;

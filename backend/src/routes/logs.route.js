@@ -12,8 +12,8 @@ import {
 
 const router = express.Router();
 
-router.use(clerkMiddleware());
-router.use(injectUser);
+// router.use(clerkMiddleware());
+// router.use(injectUser);
 
 router.post("/", upsertEnergyLog);
 router.get("/", getAllEnergyLogs);

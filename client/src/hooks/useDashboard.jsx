@@ -1,19 +1,15 @@
 import { useAuth } from "@clerk/clerk-react";
 import React, { useEffect, useState } from "react";
-import {
-  fetchWeeklySocialMood,
-  getEnergy,
-  getEnergyFlux,
-} from "../services/dashboard";
+import { dailyOverView, getEnergy, getEnergyFlux } from "../services/dashboard";
 import useDashboardStore from "../store/useDashboardStore.js";
 
 function useDashboard() {
   const [activeModal, setActiveModal] = useState(null);
-  const weeklyMood = useDashboardStore((state) => state.weeklyMood);
-  const setWeeklyMood = useDashboardStore((state) => state.setMood);
+  const weeklyMood = useDashboardStore(state => state.weeklyMood);
+  const setWeeklyMood = useDashboardStore(state => state.setMood);
 
   useEffect(() => {
-    const handleModalToggle = (event) => {
+    const handleModalToggle = event => {
       setActiveModal(event.detail.modal);
     };
 
@@ -23,7 +19,7 @@ function useDashboard() {
   }, []);
 
   const getWeeklyMood = async () => {
-    const res = await fetchWeeklySocialMood();
+    const res = await dailyOverView();
 
     setWeeklyMood(res);
   };
@@ -38,8 +34,6 @@ function useDashboard() {
     const res = await getEnergyFlux();
 
     console.log(res);
-
-    
   };
 
   return {

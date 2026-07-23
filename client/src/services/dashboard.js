@@ -3,7 +3,7 @@ import useDashboardStore from "../store/useDashboardStore.js";
 import { getFormattedDate } from "../utils/date.js";
 import { displayErrorToast, displaySuccessToast } from "../utils/toast.js";
 
-export const fetchWeeklySocialMood = async () => {
+export const dailyOverView = async () => {
   try {
     const response = await apiClient.get(`/analytics/dashboard/weeklyMood`);
     return response.data;
@@ -22,6 +22,8 @@ export const getEnergy = async () => {
   try {
     const res = await apiClient.get(`/logs/energy/${getFormattedDate()}`);
 
+    console.log(res);
+
     setEnergy(res.data.result);
 
     return { success: true, res: res.data.result };
@@ -32,7 +34,7 @@ export const getEnergy = async () => {
 };
 
 const getWeeklyMood = async () => {
-  const res = await fetchWeeklySocialMood();
+  const res = await dailyOverView();
 
   setWeeklyMood(res);
 };
@@ -51,3 +53,20 @@ export const getEnergyFlux = async () => {
     return false;
   }
 };
+
+export async function initializedDb() {
+  try {
+    const data2 = await getEnergy();
+    // const data3 = await getWeeklyMood();
+
+    const result = { ...data2 };
+
+    console.log(result);
+
+    return "testing";
+  } catch (error) {
+    console.log(error);
+    displayErrorToast({ message: error.message });
+    return "error test";
+  }
+}

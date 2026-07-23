@@ -6,7 +6,7 @@ import { useEffect } from "react";
 import { useAuth, useUser } from "@clerk/clerk-react";
 import injectAuthTokenProvider from "./api/axiosClient.js";
 import ToastNotification from "./components/ToastNotification.jsx";
-import { fetchWeeklySocialMood } from "./services/dashboard.js";
+import { initializedDb } from "./services/dashboard.js";
 import useDashboard from "./hooks/useDashboard.jsx";
 import { setLoading } from "./utils/ui.js";
 import { useUi } from "./store/uiStore.js";
@@ -38,32 +38,18 @@ export default function App() {
 
   const loading = useUi(state => state.loading);
 
-  // useEffect(() => {
-  //   if (!isLoaded || !userId) return;
+  useEffect(() => {
+    if (!userId) return;
+    injectAuthTokenProvider(getToken);
 
-  //   const initializeDashboardData = async () => {
-  //     setLoading();
-  //     try {
-  //       injectAuthTokenProvider(getToken);
+    async function name(params) {
+      const test = await initializedDb();
 
-  //       const [mood, energy, interactions] = await Promise.all([
-  //         getWeeklyMood(),
-  //         getEnergyByDate(),
-  //         getInteractionAnalysis(),
-  //       ]);
-  //     } catch (error) {
-  //       console.error("Initialization error:", error);
-  //     } finally {
-  //       setLoading(false);
-  //     }
-  //   };
+      console.log(test);
+    }
 
-  //   initializeDashboardData();
-  // }, [isLoaded, userId, getToken, getWeeklyMood]);
-
-  // if (loading) {
-  //   return <LoadingSpinner />;
-  // }
+    name();
+  }, [userId]);
 
   return (
     <>
