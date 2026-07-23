@@ -56,16 +56,17 @@ export const getEnergyFlux = async () => {
 
 export async function initializedDb() {
   try {
+    const data1 = await dailyOverView();
     const data2 = await getEnergy();
     // const data3 = await getWeeklyMood();
 
-    const result = { ...data2 };
+    const result = { ...data1, ...data2 };
 
     console.log(result);
 
     return "testing";
   } catch (error) {
-    console.log(error);
+    console.log(error.message);
     displayErrorToast({ message: error.message });
     return "error test";
   }
