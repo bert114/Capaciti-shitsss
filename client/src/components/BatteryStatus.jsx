@@ -1,7 +1,7 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Heart, ShieldCheck } from "lucide-react";
 import { useEnergyStore } from "../store/useEnergyStore.js";
-import useDashboardStore from "../store/useDashboardStore.js";
+import { useDashboardStore } from "../features/dashboard/dashboard.store.js";
 
 const DEFAULT_BATTERY = 68;
 const DEFAULT_MOOD = "Focused";
@@ -91,7 +91,7 @@ const MetricBadge = ({ icon: Icon, modifierClass, label, value }) => (
 // MAIN COMPONENT
 export default function BatteryStatus() {
   const battery =
-    useDashboardStore(state => state?.energy?.current_battery) ??
+    useDashboardStore(state => state.data.dailyOverview?.currentBattery) ||
     DEFAULT_BATTERY;
 
   const mood = useEnergyStore(state => state?.mood) ?? DEFAULT_MOOD;
@@ -100,6 +100,10 @@ export default function BatteryStatus() {
     useEnergyStore(state => state?.burnoutRisk) ?? DEFAULT_BURNOUT_RISK;
 
   const { statusText, modifierClass } = getBatteryState(battery);
+
+  useEffect(() => {
+    console.log(battery);
+  }, [battery]);
 
   return (
     <section className={`battery-card ${modifierClass}`}>

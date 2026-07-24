@@ -54,6 +54,8 @@ export const getEnergyFlux = async () => {
   }
 };
 
+// new
+
 export async function initializedDb() {
   try {
     const data1 = await dailyOverView();

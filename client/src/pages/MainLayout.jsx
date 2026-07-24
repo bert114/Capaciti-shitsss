@@ -5,7 +5,7 @@ import HeaderMain from "../components/HeaderMain.jsx";
 function MainLayout() {
   return (
     <>
-      <HeaderMain />
+      {/* <HeaderMain /> */}
       <Outlet />
     </>
   );

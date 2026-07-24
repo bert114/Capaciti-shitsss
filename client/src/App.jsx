@@ -1,4 +1,3 @@
-import Dashboard from "./pages/Dashboard.jsx";
 import MainLayout from "./pages/MainLayout.jsx";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { useUserStore } from "./store/user.store.js";
@@ -17,6 +16,8 @@ import BatteryStatus from "./components/BatteryStatus.jsx";
 import MoodChart from "./components/dashboard/MoodChart.jsx";
 import EnergyFlux from "./components/dashboard/EnergyFlux.jsx";
 import AuraOrbNav from "./components/small/AuraOrbNav.jsx";
+import DashboardPage from "./pages/DashboardPage.jsx";
+import { getDashboardData } from "./features/dashboard/dashboard.service.js";
 
 const router = createBrowserRouter([
   {
@@ -25,7 +26,7 @@ const router = createBrowserRouter([
     children: [
       {
         index: true,
-        element: <Dashboard />,
+        element: <DashboardPage />,
       },
     ],
   },
@@ -33,9 +34,6 @@ const router = createBrowserRouter([
 
 export default function App() {
   const { getToken, isLoaded, userId } = useAuth();
-  const { getWeeklyMood, getEnergyByDate, getInteractionAnalysis } =
-    useDashboard();
-
   const loading = useUi(state => state.loading);
 
   useEffect(() => {
@@ -43,7 +41,7 @@ export default function App() {
     injectAuthTokenProvider(getToken);
 
     async function name(params) {
-      const test = await initializedDb();
+      const test = await getDashboardData();
 
       console.log(test);
     }
@@ -51,39 +49,5 @@ export default function App() {
     name();
   }, [userId]);
 
-  return (
-    <>
-      <div className="dashboard-layout">
-        {/* Fixed Top Header */}
-        <HeaderMain />
-
-        <div className="dashboard-layout__body">
-          {/* Sidebar */}
-          <AppSidebar />
-
-          {/* Scrollable Main Content View */}
-          <main className="dashboard-layout__content">
-            <div className="dashboard-layout__grid">
-              {/* Top Row: Gauge (1 col) + Weekly Chart (2 cols) */}
-              <div className="dashboard-layout__col-battery">
-                <BatteryStatus />
-              </div>
-
-              <div className="dashboard-layout__col-mood">
-                <MoodChart />
-              </div>
-
-              {/* Bottom Row: Full-width Energy Flux Widget */}
-              <div className="dashboard-layout__col-flux">
-                <EnergyFlux />
-              </div>
-            </div>
-          </main>
-        </div>
-
-        {/* Floating Bottom Nav */}
-        <AuraOrbNav />
-      </div>
-    </>
-  );
+  return <RouterProvider router={router} />;
 }
