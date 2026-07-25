@@ -47,9 +47,9 @@ export default function MoodTrend() {
           </p>
         </div>
         <div className="mood-baseline-container">
-          <span className="theme-charge card-count">
+          <p className="theme-charge card-count">
             {formatPercentageSign(baselineComparison)}
-          </span>
+          </p>
           <p className="label-caps">VS BASELINE</p>
         </div>
       </div>

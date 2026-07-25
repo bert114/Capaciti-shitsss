@@ -10,11 +10,11 @@ import { useDashboardStore } from "../features/dashboard/dashboard.store.js";
 
 function DashboardPage() {
   const moodStability = useDashboardStore(
-    state => state.data.moodStability?.trend
+    (state) => state.data.moodStability?.trend,
   );
 
   useEffect(() => {
-    console.log(moodStability);
+    //console.log(moodStability);
   }, [moodStability]);
 
   return (

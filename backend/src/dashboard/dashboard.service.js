@@ -1,7 +1,16 @@
 import { query } from "../config/db.js";
+import {
+  calculateMoodStability,
+  transformEnergyFlux,
+} from "../helper/dashboard.js";
+import { formatMoodTrend } from "../utils/dashboard.utils.js";
 import { sendError, throwCreateError } from "../utils/response.js";
+import {
+  SQL_GET_DAILY_SOCIAL_DRAIN,
+  SQL_GET_WEEKLY_MOOD_LOGS,
+} from "./dashboard.sqlquery.js";
 
-export const getUserOverview = async id => {
+export const getUserOverview = async (id) => {
   const userQuery = `
       SELECT 
         u.id, 
@@ -42,7 +51,7 @@ export const getUserOverview = async id => {
   return { user, dailyOverview };
 };
 
-export const getDailySocialInteractions = async id => {
+export const getDailySocialInteractions = async (id) => {
   const intelligenceQuery = `
       SELECT 
         COUNT(*) as total_interactions,
@@ -66,7 +75,7 @@ export const getDailySocialInteractions = async id => {
   return { dailyIntelligence };
 };
 
-export const getMoodHistory = async id => {
+export const getMoodHistory = async (id) => {
   const trendQuery = `
       SELECT 
         log_date, 
@@ -77,73 +86,23 @@ export const getMoodHistory = async id => {
         AND log_date >= CURRENT_DATE - INTERVAL '7 days'
       ORDER BY log_date ASC;
     `;
+
   const trendResult = await query(trendQuery, [id]);
   const trendLogs = trendResult.rows;
 };
 
-export const getMoodAndEnergy = async id => {
-  const trendQuery = `
-      SELECT 
-        log_date, 
-        current_battery, 
-        mood_score 
-      FROM energy_logs
-      WHERE user_id = $1 
-        AND log_date >= CURRENT_DATE - INTERVAL '7 days'
-      ORDER BY log_date ASC;
-    `;
-  const trendResult = await query(trendQuery, [id]);
-  const trendLogs = trendResult.rows;
+export const getMoodAndEnergy = async (userId) => {
+  const [trendResult, socialResult] = await Promise.all([
+    query(SQL_GET_WEEKLY_MOOD_LOGS, [userId]),
+    query(SQL_GET_DAILY_SOCIAL_DRAIN, [userId]),
+  ]);
 
-  // Calculate Mood Stability (Average & Standard Deviation proxy)
-  let moodStability = {
-    avgMood: 0,
-    stabilityScore: "Stable", // Stable, Moderate, Volatile
-    trend: [],
+  console.log(socialResult.rows);
+
+  return {
+    moodStability: calculateMoodStability(trendResult.rows),
+    energyFlux: transformEnergyFlux(socialResult.rows),
   };
-
-  // Calculate Energy Flux (Battery Range & Average Drain)
-  let energyFlux = {
-    avgBattery: 0,
-    minBattery: 0,
-    maxBattery: 0,
-    trend: [],
-  };
-
-  if (trendLogs.length > 0) {
-    const moodScores = trendLogs.map(l => l.mood_score);
-    const batteryScores = trendLogs.map(l => l.current_battery);
-
-    const avgMood = moodScores.reduce((a, b) => a + b, 0) / moodScores.length;
-    const avgBattery =
-      batteryScores.reduce((a, b) => a + b, 0) / batteryScores.length;
-
-    // Variance check for mood stability
-    const moodVariance =
-      moodScores.reduce((acc, val) => acc + Math.pow(val - avgMood, 2), 0) /
-      moodScores.length;
-
-    let stabilityLabel = "Stable";
-    if (moodVariance > 4) stabilityLabel = "Volatile";
-    else if (moodVariance > 1.5) stabilityLabel = "Moderate";
-
-    moodStability = {
-      avgMood: parseFloat(avgMood.toFixed(1)),
-      stabilityScore: stabilityLabel,
-      trend: trendLogs.map(l => ({ date: l.log_date, score: l.mood_score })),
-    };
-
-    energyFlux = {
-      avgBattery: Math.round(avgBattery),
-      minBattery: Math.min(...batteryScores),
-      maxBattery: Math.max(...batteryScores),
-      trend: trendLogs.map(l => ({
-        date: l.log_date,
-        battery: l.current_battery,
-      })),
-    };
-  }
-  return { energyFlux, moodStability };
 };
 
 export const checkRecentHighDrain = async (id, dailyOverview) => {

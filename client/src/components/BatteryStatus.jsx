@@ -8,7 +8,7 @@ const DEFAULT_MOOD = "Focused";
 const DEFAULT_BURNOUT_RISK = 12;
 
 // Helper to determine status text and modifier class based on percentage
-const getBatteryState = percentage => {
+const getBatteryState = (percentage) => {
   const safeVal = Number(percentage) || 0;
   if (safeVal >= 75)
     return { statusText: "Optimal", modifierClass: "battery-card--teal" };
@@ -91,18 +91,18 @@ const MetricBadge = ({ icon: Icon, modifierClass, label, value }) => (
 // MAIN COMPONENT
 export default function BatteryStatus() {
   const battery =
-    useDashboardStore(state => state.data.dailyOverview?.currentBattery) ||
+    useDashboardStore((state) => state.data.dailyOverview?.currentBattery) ||
     DEFAULT_BATTERY;
 
-  const mood = useEnergyStore(state => state?.mood) ?? DEFAULT_MOOD;
+  const mood = useEnergyStore((state) => state?.mood) ?? DEFAULT_MOOD;
 
   const burnoutRisk =
-    useEnergyStore(state => state?.burnoutRisk) ?? DEFAULT_BURNOUT_RISK;
+    useEnergyStore((state) => state?.burnoutRisk) ?? DEFAULT_BURNOUT_RISK;
 
   const { statusText, modifierClass } = getBatteryState(battery);
 
   useEffect(() => {
-    console.log(battery);
+    //console.log(battery);
   }, [battery]);
 
   return (

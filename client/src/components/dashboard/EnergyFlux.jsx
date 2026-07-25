@@ -1,23 +1,22 @@
 import React from "react";
 import { Briefcase, Users, HeartHandshake, Heart } from "lucide-react";
+import { useDashboardStore } from "../../features/dashboard/dashboard.store";
+import { useEffect } from "react";
 
-// DEFAULT MOCK FALLBACK DATA
-const DEFAULT_ENERGY_FLUX = {
-  workMeetings: { score: -6, tag: "High Drain" },
-  friends: { score: 6, tag: "Life-Giving" },
-  family: { score: 1, tag: "Neutral" },
-  partner: { score: 8, tag: "Life-Giving" },
-};
-
-// Config mapping DB keys to human labels, icons, and display ordering
-const CATEGORY_CONFIG = [
-  { key: "workMeetings", label: "Work Meetings", icon: Briefcase },
-  { key: "friends", label: "Friends", icon: Users },
-  { key: "family", label: "Family", icon: HeartHandshake },
-  { key: "partner", label: "Partner", icon: Heart },
+const DEFAULT_ENERGY_FLUX = [
+  { relationship: "Work", score: -6, tag: "High Drain" },
+  { relationship: "Friends", score: 6, tag: "Life-Giving" },
+  { relationship: "Family", score: 1, tag: "Neutral" },
+  { relationship: "Partner", score: 8, tag: "Life-Giving" },
 ];
 
-// Helper to determine styling modifier based on tag string
+const CATEGORY_CONFIG = [
+  { matchKey: "work", label: "Work Meetings", icon: Briefcase },
+  { matchKey: "friends", label: "Friends", icon: Users },
+  { matchKey: "family", label: "Family", icon: HeartHandshake },
+  { matchKey: "partner", label: "Partner", icon: Heart },
+];
+
 const getTagModifier = (tag = "Neutral") => {
   switch (tag.toLowerCase()) {
     case "high drain":
@@ -30,10 +29,15 @@ const getTagModifier = (tag = "Neutral") => {
   }
 };
 
-const EnergyFlux = ({ data = DEFAULT_ENERGY_FLUX }) => {
-  // Safe extraction with default object fallback
-  const fluxData =
-    data && typeof data === "object" ? data : DEFAULT_ENERGY_FLUX;
+const EnergyFlux = () => {
+  const data = useDashboardStore((state) => state.data?.energyFlux?.trend);
+
+  useEffect(() => {
+    console.log(data);
+  }, [data]);
+
+  const fluxArray =
+    Array.isArray(data) && data.length > 0 ? data : DEFAULT_ENERGY_FLUX;
 
   return (
     <section className="energy-flux-card">
@@ -47,14 +51,17 @@ const EnergyFlux = ({ data = DEFAULT_ENERGY_FLUX }) => {
       </div>
 
       <div className="energy-flux-card__grid">
-        {CATEGORY_CONFIG.map(({ key, label, icon: Icon }) => {
-          const item = fluxData[key] || { score: 0, tag: "Neutral" };
+        {CATEGORY_CONFIG.map(({ matchKey, label, icon: Icon }) => {
+          const item = fluxArray.find((entry) =>
+            entry.relationship?.toLowerCase().startsWith(matchKey),
+          ) || { score: 0, tag: "Neutral" };
+
           const badgeClass = getTagModifier(item.tag);
           const formattedScore =
             item.score > 0 ? `+${item.score}` : `${item.score}`;
 
           return (
-            <div key={key} className="energy-flux-card__item">
+            <div key={matchKey} className="energy-flux-card__item">
               <div className="energy-flux-card__item-left">
                 <span className="energy-flux-card__icon-wrapper">
                   <Icon size={18} aria-hidden="true" />
