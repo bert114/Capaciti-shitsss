@@ -1,0 +1,1 @@
+Purpose: To create a platform that tracks, analyzes, and optimizes users' emotional energy across work, social, and family domains—providing burnout prevention, relationship insights, and personalized recovery recommendations.
