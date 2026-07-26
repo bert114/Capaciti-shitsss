@@ -1,20 +1,21 @@
 import React, { useState } from "react";
 import { MessageCircle, ScanFace, History, User, Plus } from "lucide-react";
+import { dispatchModalTrigger } from "../../utils/dashboard.js";
 
-export default function AuraOrbNav({ dispatchModalTrigger }) {
+export default function AuraOrbNav({ openModal }) {
   const [isOpen, setIsOpen] = useState(false);
 
   const actions = [
     {
       label: "Chat",
-      onClick: () => dispatchModalTrigger("chat"),
+      onClick: () => openModal("chat"),
       translateX: "-150px",
       delay: "50ms",
       icon: <MessageCircle size={20} />,
     },
     {
       label: "Log Mood",
-      onClick: () => dispatchModalTrigger("mood"),
+      onClick: () => openModal("mood"),
       translateX: "-75px",
       delay: "100ms",
       icon: <ScanFace size={20} />,

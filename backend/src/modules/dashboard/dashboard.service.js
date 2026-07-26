@@ -1,10 +1,10 @@
-import { query } from "../config/db.js";
+import { query } from "../../config/db.js";
 import {
   calculateMoodStability,
   transformEnergyFlux,
-} from "../helper/dashboard.js";
-import { formatMoodTrend } from "../utils/dashboard.utils.js";
-import { sendError, throwCreateError } from "../utils/response.js";
+} from "../../helper/dashboard.js";
+import { formatMoodTrend } from "../../utils/dashboard.utils.js";
+import { sendError, throwCreateError } from "../../utils/response.js";
 import {
   SQL_GET_DAILY_SOCIAL_DRAIN,
   SQL_GET_WEEKLY_MOOD_LOGS,
@@ -96,8 +96,6 @@ export const getMoodAndEnergy = async (userId) => {
     query(SQL_GET_WEEKLY_MOOD_LOGS, [userId]),
     query(SQL_GET_DAILY_SOCIAL_DRAIN, [userId]),
   ]);
-
-  console.log(socialResult.rows);
 
   return {
     moodStability: calculateMoodStability(trendResult.rows),

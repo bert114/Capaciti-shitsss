@@ -4,6 +4,7 @@ import { dispatchModalTrigger } from "../utils/dashboard";
 import { useEnergyLog } from "../hooks/useEnergyLog";
 import { useEffect } from "react";
 import useDashboard from "../hooks/useDashboard";
+import { useDashboardStore } from "../features/dashboard/dashboard.store";
 
 const getMoodDescriptor = (score) => {
   if (score <= 2) return "Struggling";
@@ -17,13 +18,14 @@ const getCurrentLocalDateString = () => {
   return new Date().toISOString().split("T")[0];
 };
 
-const DailyCheckInModal = () => {
+const DailyCheckInModal = ({ closeModal, upsertLog }) => {
+  const { refreshData } = useDashboardStore();
   const [energyPercentage, setEnergyPercentage] = useState(50);
   const [moodScore, setMoodScore] = useState(5);
   const { getWeeklyMood } = useDashboard();
   const { submitLog, loading, currentLog, error } = useEnergyLog();
 
-  const handleFormSubmit = (event) => {
+  const handleFormSubmit =  (event) => {
     event.preventDefault();
 
     const checkInPayload = {
@@ -32,7 +34,9 @@ const DailyCheckInModal = () => {
       log_date: getCurrentLocalDateString(),
     };
 
-    submitLog(checkInPayload, getWeeklyMood);
+    await upsertLog(checkInPayload);
+    
+    //(checkInPayload, getWeeklyMood);
   };
 
   return (
@@ -42,7 +46,7 @@ const DailyCheckInModal = () => {
         <div className="modal-header">
           <h2 className="modal-title">Daily Energy & Mood Check-in</h2>
           <button
-            onClick={() => dispatchModalTrigger("close")}
+            onClick={closeModal}
             className="modal-close-btn"
             aria-label="Close modal"
           >
@@ -110,11 +114,7 @@ const DailyCheckInModal = () => {
 
           {}
           <div className="modal-footer">
-            <button
-              type="button"
-              onClick={(e) => dispatchModalTrigger("close")}
-              className="btn-cancel"
-            >
+            <button type="button" onClick={closeModal} className="btn-cancel">
               Cancel
             </button>
             <button type="submit" className="btn-submit" disabled={loading}>

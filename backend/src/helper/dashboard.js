@@ -48,5 +48,7 @@ export const transformEnergyFlux = (socialRows = []) => {
     };
   });
 
+  if (!trend.length > 0) return false;
+
   return { trend };
 };

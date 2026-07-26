@@ -29,7 +29,8 @@ export const upsertEnergyLog = async (req, res, next) => {
     ];
 
     const result = await query(queryText, values);
-    return res.status(201).json({ success: true, data: result.rows[0] });
+
+    return res.status(201).json({ success: true, result: result.rows[0] });
   } catch (error) {
     console.log(error.message);
     next(error);

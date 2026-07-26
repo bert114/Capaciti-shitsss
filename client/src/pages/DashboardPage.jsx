@@ -7,15 +7,28 @@ import EnergyFlux from "../components/dashboard/EnergyFlux.jsx";
 import AuraOrbNav from "../components/small/AuraOrbNav.jsx";
 import BatteryStatus from "../components/BatteryStatus.jsx";
 import { useDashboardStore } from "../features/dashboard/dashboard.store.js";
+import InteractionForm from "../components/InteractionForm.jsx";
+import { useModal } from "../features/hooks/useModal.js";
+import { useEnergyLogs } from "../features/hooks/useLogs.jsx";
 
 function DashboardPage() {
   const moodStability = useDashboardStore(
     (state) => state.data.moodStability?.trend,
   );
 
+  const datasss = useDashboardStore((state) => state.data);
+  const { isOpen, openModal, closeModal, toggleModal, activeModal } =
+    useModal();
+
+  const { upsertLog } = useEnergyLogs();
+
   useEffect(() => {
     //console.log(moodStability);
   }, [moodStability]);
+
+  useEffect(() => {
+    console.log(datasss);
+  }, [datasss]);
 
   return (
     <>
@@ -48,7 +61,12 @@ function DashboardPage() {
         </div>
 
         {/* Floating Bottom Nav */}
-        <AuraOrbNav />
+        <AuraOrbNav openModal={openModal} />
+        <InteractionForm
+          activeModal={activeModal}
+          closeModal={closeModal}
+          upsertLog={upsertLog}
+        />
       </div>
     </>
   );

@@ -1,7 +1,7 @@
 import MainLayout from "./pages/MainLayout.jsx";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { useUserStore } from "./store/user.store.js";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useAuth, useUser } from "@clerk/clerk-react";
 import injectAuthTokenProvider from "./api/axiosClient.js";
 import ToastNotification from "./components/ToastNotification.jsx";
@@ -18,6 +18,7 @@ import EnergyFlux from "./components/dashboard/EnergyFlux.jsx";
 import AuraOrbNav from "./components/small/AuraOrbNav.jsx";
 import DashboardPage from "./pages/DashboardPage.jsx";
 import { getDashboardData } from "./features/dashboard/dashboard.service.js";
+import { useModal } from "./features/hooks/useModal.js";
 
 const router = createBrowserRouter([
   {
@@ -34,20 +35,32 @@ const router = createBrowserRouter([
 
 export default function App() {
   const { getToken, isLoaded, userId } = useAuth();
-  const loading = useUi(state => state.loading);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!userId) return;
-    injectAuthTokenProvider(getToken);
+    if (!isLoaded) return;
 
-    async function name(params) {
-      const test = await getDashboardData();
-
-      console.log(test);
+    if (!userId) {
+      setLoading(false);
+      return;
     }
 
-    name();
-  }, [userId]);
+    injectAuthTokenProvider(getToken);
+
+    async function initializeDashboard() {
+      try {
+        await getDashboardData();
+      } catch (err) {
+        console.error("Failed to initialize dashboard:", err);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    initializeDashboard();
+  }, [isLoaded, userId, getToken]);
+
+  // if (!isLoaded || loading) return <LoadingSpinner />;
 
   return <RouterProvider router={router} />;
 }

@@ -1,0 +1,285 @@
+@use "../global/config" as *;
+
+// ==========================================
+// MODAL OVERLAY & BACKDROP
+// ==========================================
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background-color: rgba($ocean-navy, 0.75);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: modalFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+// ==========================================
+// MODAL CONTAINER
+// ==========================================
+.modal-container {
+  @include ocean-card;
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  padding: 1.75rem;
+  box-sizing: border-box;
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.5),
+    0 0 30px rgba(168, 218, 220, 0.15);
+  animation: modalScaleUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  // Prevent overflow bugs
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  // Hide scrollbar visuals
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+// ==========================================
+// MODAL HEADER & CLOSE BUTTON
+// ==========================================
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  padding-right: 0.5rem;
+}
+
+.modal-title {
+  font-family: var(--font-header);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: $ocean-cream;
+  margin: 0;
+}
+
+.modal-close-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: rgba($ocean-navy-light, 0.6);
+  border: 1px solid rgba($ocean-seafoam, 0.15);
+  color: rgba($ocean-cream, 0.7);
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: rgba($ocean-navy-light, 0.95);
+    color: $ocean-cream;
+    border-color: $ocean-seafoam;
+    transform: rotate(90deg);
+  }
+}
+
+// ==========================================
+// FORM & SLIDER SECTIONS
+// ==========================================
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.slider-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.slider-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.slider-label {
+  font-family: var(--font-header);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: rgba($ocean-cream, 0.85);
+  letter-spacing: 0.02em;
+}
+
+// Dynamic Counter Badges
+.counter-large {
+  font-family: var(--font-header);
+  font-size: 1rem;
+  font-weight: 800;
+  color: $ocean-seafoam;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.counter-label-small {
+  font-size: 0.725rem;
+  font-weight: 600;
+  color: rgba($ocean-cream, 0.5);
+  text-transform: uppercase;
+}
+
+.counter-mood-text {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+  background-color: rgba($ocean-seafoam, 0.15);
+  color: $ocean-seafoam;
+  border: 1px solid rgba($ocean-seafoam, 0.25);
+  margin-left: 0.25rem;
+}
+
+// Custom Range Input Styling
+.slider-input {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba($ocean-navy-light, 0.9);
+  border: 1px solid rgba($ocean-seafoam, 0.1);
+  outline: none;
+  margin: 0.5rem 0;
+
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: $ocean-seafoam;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(128, 237, 153, 0.5);
+    transition: transform 0.15s ease;
+
+    &:hover {
+      transform: scale(1.15);
+    }
+  }
+
+  &::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border: none;
+    border-radius: 50%;
+    background: $ocean-seafoam;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(128, 237, 153, 0.5);
+    transition: transform 0.15s ease;
+
+    &:hover {
+      transform: scale(1.15);
+    }
+  }
+}
+
+// Slider Scale Ticks
+.slider-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-header);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: rgba($ocean-cream, 0.4);
+  padding: 0 0.2rem;
+}
+
+// ==========================================
+// MODAL FOOTER BUTTONS
+// ==========================================
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba($ocean-seafoam, 0.1);
+}
+
+.btn-cancel {
+  padding: 0.625rem 1.25rem;
+  background-color: transparent;
+  border: 1px solid rgba($ocean-seafoam, 0.2);
+  border-radius: 10px;
+  color: rgba($ocean-cream, 0.8);
+  font-family: var(--font-header);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: rgba($ocean-navy-light, 0.8);
+    color: $ocean-cream;
+    border-color: rgba($ocean-seafoam, 0.4);
+  }
+}
+
+.btn-submit {
+  padding: 0.625rem 1.5rem;
+  background: linear-gradient(135deg, $ocean-teal, $ocean-seafoam);
+  border: none;
+  border-radius: 10px;
+  color: $ocean-navy;
+  font-family: var(--font-header);
+  font-size: 0.875rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(128, 237, 153, 0.25);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(128, 237, 153, 0.35);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+}
+
+// ==========================================
+// ANIMATIONS
+// ==========================================
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalScaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}

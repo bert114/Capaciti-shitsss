@@ -90,9 +90,9 @@ const MetricBadge = ({ icon: Icon, modifierClass, label, value }) => (
 
 // MAIN COMPONENT
 export default function BatteryStatus() {
-  const battery =
-    useDashboardStore((state) => state.data.dailyOverview?.currentBattery) ||
-    DEFAULT_BATTERY;
+  const battery = useDashboardStore(
+    (state) => state.data.dailyOverview?.currentBattery,
+  );
 
   const mood = useEnergyStore((state) => state?.mood) ?? DEFAULT_MOOD;
 
@@ -102,7 +102,7 @@ export default function BatteryStatus() {
   const { statusText, modifierClass } = getBatteryState(battery);
 
   useEffect(() => {
-    //console.log(battery);
+    console.log(battery);
   }, [battery]);
 
   return (

@@ -1,4 +1,11 @@
 import {
+  defaultBurnoutRisk,
+  defaultEnergyFlux,
+  defaultIntelligence,
+  defaultMoodStability,
+  defaultOverview,
+} from "../../utils/dashboardDefault.js";
+import {
   checkRecentHighDrain,
   getDailySocialInteractions,
   getMoodAndEnergy,
@@ -15,13 +22,15 @@ export const getDashboardData = async (req, res) => {
     const { moodStability, energyFlux } = await getMoodAndEnergy(clerkId);
     const { burnoutRisk } = await checkRecentHighDrain(clerkId, dailyOverview);
 
+    console.log(energyFlux);
+
     return res.status(200).json({
       user,
-      dailyOverview,
-      dailyIntelligence,
-      moodStability,
-      energyFlux,
-      burnoutRisk,
+      dailyOverview: dailyOverview || defaultOverview,
+      dailyIntelligence: dailyIntelligence || defaultIntelligence,
+      moodStability: moodStability || defaultMoodStability,
+      energyFlux: energyFlux || defaultEnergyFlux,
+      burnoutRisk: burnoutRisk || defaultBurnoutRisk,
     });
   } catch (error) {
     console.error("Error fetching dashboard data:", error);

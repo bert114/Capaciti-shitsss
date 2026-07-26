@@ -1,6 +1,11 @@
+import { useDashboardStore } from "../features/dashboard/dashboard.store";
 import { useUi } from "../store/uiStore";
 
 export const dispatchModalTrigger = (modalName) => {
+  const setModal = useDashboardStore.getState().modal.setModal;
+
+  setModal(modalName);
+
   const event = new CustomEvent("open-app-modal", {
     detail: { modal: modalName },
   });
