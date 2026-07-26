@@ -37,20 +37,20 @@ const DEFAULT_INITIAL_PAYLOAD = {
   relationship_category: "Work",
   custom_name: "",
   duration_minutes: 30,
-  drain_score: 5,
+  drain_score: 0, // Starts at Neutral (0)
 };
 
 const getEnergyMeta = (score) => {
   const numScore = Number(score);
-  if (numScore <= 3) {
+  if (numScore <= -3) {
     return {
       text: `High Drain (${numScore})`,
       class: "quick-log__badge--drain",
     };
   }
-  if (numScore >= 8) {
+  if (numScore >= 3) {
     return {
-      text: `Life-Giving (${numScore})`,
+      text: `Life-Giving (+${numScore})`,
       class: "quick-log__badge--life",
     };
   }
@@ -65,7 +65,7 @@ export default function InteractionForm({
   activeModal,
 
   upsertLog,
-
+  insertInteraction,
   onSubmitSuccess = (data) => console.log("Form Saved:", data),
 }) {
   const [payload, setPayload] = useState(DEFAULT_INITIAL_PAYLOAD);
@@ -98,7 +98,7 @@ export default function InteractionForm({
     setPayload((prev) => ({ ...prev, [field]: value }));
   };
 
-  const handleFormSubmission = (e) => {
+  const handleFormSubmission = async (e) => {
     e.preventDefault();
     const newErrors = {};
 
@@ -114,8 +114,8 @@ export default function InteractionForm({
       return;
     }
 
-    //upsertLog(payload);
-    onClose();
+    await insertInteraction(payload);
+    closeModal();
   };
 
   const currentEnergyMeta = getEnergyMeta(payload.drain_score);
@@ -236,7 +236,7 @@ export default function InteractionForm({
               </div>
             </div>
 
-            {/* Energy Impact Slider */}
+            {/* Energy Impact Slider (-5 to +5) */}
             <div className="quick-log__field">
               <div className="quick-log__slider-header">
                 <label className="quick-log__label" htmlFor="drain_score">
@@ -251,21 +251,23 @@ export default function InteractionForm({
               <input
                 id="drain_score"
                 type="range"
-                min="1"
-                max="10"
+                min="-5"
+                max="5"
                 step="1"
                 className="quick-log__slider"
                 value={payload.drain_score}
-                onChange={(e) => handleChange(e.target.value, "drain_score")}
+                onChange={(e) =>
+                  handleChange(Number(e.target.value), "drain_score")
+                }
               />
 
               <div className="quick-log__slider-axis">
                 <span>
-                  <Battery size={12} /> Drained (1)
+                  <Battery size={12} /> Drained (-5)
                 </span>
-                <span>Neutral (5)</span>
+                <span>Neutral (0)</span>
                 <span>
-                  <BatteryCharging size={12} /> Energized (10)
+                  <BatteryCharging size={12} /> Energized (+5)
                 </span>
               </div>
             </div>

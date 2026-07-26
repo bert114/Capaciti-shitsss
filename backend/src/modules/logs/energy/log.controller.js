@@ -1,6 +1,6 @@
-import { query } from "../config/db.js";
-import { validateEnergyLog } from "../helper/energy.js";
-import { getLocalYYYYMMDD } from "../utils/socialMood.js";
+import { query } from "../../../config/db.js";
+import { validateEnergyLog } from "../../../helper/energy.js";
+import { getLocalYYYYMMDD } from "../../../utils/socialMood.js";
 
 export const upsertEnergyLog = async (req, res, next) => {
   const userId = req.user.clerkId;
@@ -29,6 +29,7 @@ export const upsertEnergyLog = async (req, res, next) => {
     ];
 
     const result = await query(queryText, values);
+
     return res.status(201).json({ success: true, data: result.rows[0] });
   } catch (error) {
     console.log(error.message);

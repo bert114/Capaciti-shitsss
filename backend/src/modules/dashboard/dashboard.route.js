@@ -10,8 +10,8 @@ import { getEnergyFlux } from "../../controllers/analyticsController.js";
 import { getDashboardData } from "./dashboard.controller.js";
 
 const router = Router();
-// router.use(clerkMiddleware());
-// router.use(injectUser);
+router.use(clerkMiddleware());
+router.use(injectUser);
 
 router.get("/", getDashboardData);
 

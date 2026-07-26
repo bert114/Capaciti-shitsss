@@ -4,7 +4,6 @@ import { getDashboardData } from "../dashboard/dashboard.service.js";
 import { useModal } from "./useModal.js";
 
 export const useEnergyLogs = () => {
-  const { closeModal } = useModal();
   const [logs, setLogs] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -80,6 +79,7 @@ export const useEnergyLogs = () => {
       console.error("Failed to upsert log:", message);
     } finally {
       await getDashboardData();
+
       setLoading(false);
     }
   }, []);

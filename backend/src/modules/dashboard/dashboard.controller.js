@@ -14,15 +14,12 @@ import {
 
 export const getDashboardData = async (req, res) => {
   try {
-    // const clerkId = req.user.clerkId;
-    const clerkId = "user_3FtWQ8YmqSNlhmtiEhzlRn8BUC4";
+    const clerkId = req.user.clerkId;
 
     const { user, dailyOverview } = await getUserOverview(clerkId);
     const { dailyIntelligence } = await getDailySocialInteractions(clerkId);
     const { moodStability, energyFlux } = await getMoodAndEnergy(clerkId);
     const { burnoutRisk } = await checkRecentHighDrain(clerkId, dailyOverview);
-
-    console.log(energyFlux);
 
     return res.status(200).json({
       user,

@@ -25,7 +25,7 @@ const DailyCheckInModal = ({ closeModal, upsertLog }) => {
   const { getWeeklyMood } = useDashboard();
   const { submitLog, loading, currentLog, error } = useEnergyLog();
 
-  const handleFormSubmit =  (event) => {
+  const handleFormSubmit = async (event) => {
     event.preventDefault();
 
     const checkInPayload = {
@@ -35,7 +35,8 @@ const DailyCheckInModal = ({ closeModal, upsertLog }) => {
     };
 
     await upsertLog(checkInPayload);
-    
+    closeModal();
+
     //(checkInPayload, getWeeklyMood);
   };
 

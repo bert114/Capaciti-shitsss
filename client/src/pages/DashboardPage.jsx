@@ -9,7 +9,8 @@ import BatteryStatus from "../components/BatteryStatus.jsx";
 import { useDashboardStore } from "../features/dashboard/dashboard.store.js";
 import InteractionForm from "../components/InteractionForm.jsx";
 import { useModal } from "../features/hooks/useModal.js";
-import { useEnergyLogs } from "../features/hooks/useLogs.jsx";
+import { useEnergyLogs } from "../features/hooks/useLogsEnergy.jsx";
+import { useLogsInteraction } from "../features/hooks/useLogsInteraction.jsx";
 
 function DashboardPage() {
   const moodStability = useDashboardStore(
@@ -21,6 +22,7 @@ function DashboardPage() {
     useModal();
 
   const { upsertLog } = useEnergyLogs();
+  const { insertInteraction } = useLogsInteraction();
 
   useEffect(() => {
     //console.log(moodStability);
@@ -66,6 +68,7 @@ function DashboardPage() {
           activeModal={activeModal}
           closeModal={closeModal}
           upsertLog={upsertLog}
+          insertInteraction={insertInteraction}
         />
       </div>
     </>

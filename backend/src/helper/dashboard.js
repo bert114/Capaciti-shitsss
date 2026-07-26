@@ -41,12 +41,19 @@ export const calculateMoodStability = (trendLogs) => {
 export const transformEnergyFlux = (socialRows = []) => {
   const trend = socialRows.map((row) => {
     const score = Number(row.score);
+
+    // Explicitly add '+' if it's positive, or leave it alone if it's negative/zero
+    const formattedScore = score > 0 ? `+${score}` : `${score}`;
+
     return {
       relationship: row.relationship_category,
-      score,
+      score, // Keep the raw number here if you need it for calculations or color coding
+      displayScore: formattedScore, // Use this string for your UI text!
       tag: getEnergyTag(score),
     };
   });
+
+  console.log(trend);
 
   if (!trend.length > 0) return false;
 

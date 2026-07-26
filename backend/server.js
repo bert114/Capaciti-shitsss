@@ -8,9 +8,9 @@ import userRoute from "./src/routes/users.js";
 import adminRoute from "./src/routes/adminRoute.js";
 import { testConnection } from "./src/config/db.js";
 import { verigySigniture } from "./src/middleware/verifySigniture.js";
-import logRoute from "./src/routes/logs.route.js";
+import logRoute from "./src/modules/logs/energy/log.route.js";
 import dashboardRoute from "./src/modules/dashboard/dashboard.route.js";
-import interactionRoute from "./src/routes/interaction.route.js";
+import interactionRoute from "./src/modules/logs/interaction/route.js";
 
 dotenv.config();
 
