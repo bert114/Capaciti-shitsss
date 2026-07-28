@@ -4,7 +4,9 @@ import {
   calculateImpactPoints,
 } from "../../../helper/energy.js";
 import { sendSuccess } from "../../../utils/response.js";
+import { getLast7Dates } from "../../../utils/socialMood.js";
 import {
+  checkDrainScore,
   fetchCurrentBattery,
   logSocialInteraction,
   updateUserBattery,
@@ -57,13 +59,29 @@ import {
 export const inserInteraction = async (req, res) => {
   try {
     const userId = req.user?.clerkId || req.auth?.userId;
-
+    
     const {
       duration_minutes: durationMinutes,
       relationship_category: relationshipCategory,
       custom_name: customName,
       drain_score: drainScore,
     } = req.body;
+    
+    
+    const result = await checkDrainScore(userId);
+    
+    console.log("check", result);
+    
+
+
+
+
+
+
+
+
+
+
 
     const impactPoints = calculateImpactPoints(drainScore, durationMinutes);
 
@@ -94,7 +112,7 @@ export const inserInteraction = async (req, res) => {
       },
     });
   } catch (error) {
-    console.error("Error logging interaction:", error);
+    console.log("Error logging interaction:", error.message);
 
     return res.status(500).json({
       success: false,

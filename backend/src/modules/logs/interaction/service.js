@@ -53,3 +53,23 @@ export const updateUserBattery = async (userId, newBattery) => {
 
   return query(updateSql, [newBattery, userId]);
 };
+
+
+
+export const checkDrainScore = async (userId) => {
+  const sqlText = `
+  SELECT *
+FROM social_interactions
+WHERE user_id = $1
+  AND interaction_timestamp >= CURRENT_TIMESTAMP - INTERVAL '7 days'
+ORDER BY interaction_timestamp DESC
+`;
+
+  const values = [userId];
+
+const result = await query(sqlText, values);
+
+
+return result.rows;
+
+};
