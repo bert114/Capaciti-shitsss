@@ -12,7 +12,7 @@ const DEFAULT_MOOD_DATA = [
 ];
 
 // Helper to convert numeric score (1-10) into a text evaluation
-const getMoodLabel = score => {
+const getMoodLabel = (score) => {
   if (score >= 8) return "GREAT";
   if (score >= 6) return "GOOD";
   if (score >= 4) return "MODERATE";
@@ -27,7 +27,7 @@ export const MoodChart = ({ data = DEFAULT_MOOD_DATA }) => {
 
   // Identify today's entry (or default to the last item in array)
   const todayEntry =
-    chartData.find(item => item.isToday) || chartData[chartData.length - 1];
+    chartData.find((item) => item.isToday) || chartData[chartData.length - 1];
   const todayScore = todayEntry?.moodScore ?? 0;
   const moodLabel = getMoodLabel(todayScore);
 
@@ -36,7 +36,7 @@ export const MoodChart = ({ data = DEFAULT_MOOD_DATA }) => {
       {/* 1. HEADER WITH DYNAMIC SCORE EVALUATION */}
       <div className="mood-chart-card__header">
         <div className="mood-chart-card__title-group">
-          <h3 className="mood-chart-card__title">Weekly Mood Trend</h3>
+          <h3 className="mood-chart-card__title">Weekly Mood</h3>
           <span className="mood-chart-card__subtitle">
             Last 7 recorded logs
           </span>
@@ -65,7 +65,7 @@ export const MoodChart = ({ data = DEFAULT_MOOD_DATA }) => {
             // Clamps score safely between 0% and 100% (Scale 1 to 10)
             const heightPercentage = Math.min(
               100,
-              Math.max(0, (rawScore / 10) * 100)
+              Math.max(0, (rawScore / 10) * 100),
             );
 
             return (

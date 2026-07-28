@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { X } from "lucide-react";
-import { dispatchModalTrigger } from "../utils/dashboard";
+import { dispatchModalTrigger, toast } from "../utils/dashboard";
 import { useEnergyLog } from "../hooks/useEnergyLog";
 import { useEffect } from "react";
 import useDashboard from "../hooks/useDashboard";
@@ -18,7 +18,7 @@ const getCurrentLocalDateString = () => {
   return new Date().toISOString().split("T")[0];
 };
 
-const DailyCheckInModal = ({ closeModal, upsertLog }) => {
+const DailyCheckInModal = ({ closeModal, upsertLog, energyLoading }) => {
   const { refreshData } = useDashboardStore();
   const [energyPercentage, setEnergyPercentage] = useState(50);
   const [moodScore, setMoodScore] = useState(5);
@@ -34,7 +34,9 @@ const DailyCheckInModal = ({ closeModal, upsertLog }) => {
       log_date: getCurrentLocalDateString(),
     };
 
-    await upsertLog(checkInPayload);
+    const res = await upsertLog(checkInPayload);
+
+    toast(res);
     closeModal();
 
     //(checkInPayload, getWeeklyMood);
@@ -118,7 +120,11 @@ const DailyCheckInModal = ({ closeModal, upsertLog }) => {
             <button type="button" onClick={closeModal} className="btn-cancel">
               Cancel
             </button>
-            <button type="submit" className="btn-submit" disabled={loading}>
+            <button
+              type="submit"
+              className="btn-submit"
+              disabled={energyLoading}
+            >
               Log Entry
             </button>
           </div>

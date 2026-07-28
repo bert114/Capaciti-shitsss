@@ -310,32 +310,6 @@
   }
 
   // Submit Button
-  &__submit-btn {
-    width: 100%;
-    padding: 0.875rem;
-    margin-top: 0.5rem;
-    background: linear-gradient(135deg, $ocean-teal, $ocean-seafoam);
-    border: none;
-    border-radius: 12px;
-    color: $ocean-navy;
-    font-family: var(--font-header);
-    font-size: 0.95rem;
-    font-weight: 800;
-    cursor: pointer;
-    box-shadow: 0 4px 16px rgba(168, 218, 220, 0.25);
-    transition:
-      transform 0.2s ease,
-      box-shadow 0.2s ease;
-
-    &:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(168, 218, 220, 0.35);
-    }
-
-    &:active {
-      transform: translateY(0);
-    }
-  }
 }
 
 // Animations

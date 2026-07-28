@@ -6,6 +6,8 @@ function MainLayout() {
   return (
     <>
       {/* <HeaderMain /> */}
+      <HeaderMain />
+
       <Outlet />
     </>
   );

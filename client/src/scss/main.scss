@@ -1,5 +1,6 @@
 @forward "./components";
 @forward "./layout";
+@forward "./shared";
 
 @use "./global/config" as *;
 @use "./global/variables" as *;

@@ -43,7 +43,7 @@ const EnergyFlux = () => {
     <section className="energy-flux-card">
       <div className="energy-flux-card__header">
         <div className="energy-flux-card__title-group">
-          <h3 className="energy-flux-card__title">Social Energy Flux</h3>
+          <h3 className="energy-flux-card__title">Social Interaction </h3>
           <span className="energy-flux-card__subtitle">
             Net energy impact by relationship
           </span>

@@ -12,7 +12,10 @@ export const dispatchModalTrigger = (modalName) => {
   window.dispatchEvent(event);
 };
 
-export const toast = (message, status = "success", duration = 4000) => {
+export const toast = (data) => {
+  const message = data.message;
+  const status = data.success ? "success" : "error";
+  const duration = 4000;
   const showToast = useUi.getState().showToast;
 
   showToast(message, status, duration);

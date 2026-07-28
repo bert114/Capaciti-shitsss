@@ -2,6 +2,7 @@ import { useState, useCallback } from "react";
 import { apiClient } from "../../api/axiosClient.js";
 import { useModal } from "./useModal.js";
 import { getDashboardData } from "../dashboard/dashboard.service.js";
+import { toast } from "../../utils/dashboard.js";
 
 export const useLogsInteraction = () => {
   const { closeModal } = useModal();

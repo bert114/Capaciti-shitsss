@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { useDashboardStore } from "../features/dashboard/dashboard.store";
 import DailyCheckInModal from "./UpdateStats";
+import { toast } from "../utils/dashboard.js";
 
 // ==========================================
 // DEFAULT MOCK DATA WITH LUCIDE ICONS
@@ -58,6 +59,8 @@ const getEnergyMeta = (score) => {
 };
 
 export default function InteractionForm({
+  energyLoading,
+  loading,
   modal = "interaction",
   isOpen = false,
   onClose = () => {},
@@ -114,7 +117,8 @@ export default function InteractionForm({
       return;
     }
 
-    await insertInteraction(payload);
+    const res = await insertInteraction(payload);
+    toast(res);
     closeModal();
   };
 
@@ -273,7 +277,11 @@ export default function InteractionForm({
             </div>
 
             {/* Submit Action */}
-            <button type="submit" className="quick-log__submit-btn">
+            <button
+              type="submit"
+              className="quick-log__submit-btn btn-submit"
+              disabled={loading}
+            >
               <Save size={18} /> Save Log
             </button>
           </form>
@@ -282,6 +290,12 @@ export default function InteractionForm({
     );
   }
   if (activeModal === "mood") {
-    return <DailyCheckInModal closeModal={closeModal} upsertLog={upsertLog} />;
+    return (
+      <DailyCheckInModal
+        energyLoading={energyLoading}
+        closeModal={closeModal}
+        upsertLog={upsertLog}
+      />
+    );
   }
 }

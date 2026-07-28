@@ -20,7 +20,8 @@ export const useEnergyLogs = () => {
       if (data.success) {
         setLogs(data.data);
       }
-      return data;
+
+      return response;
     } catch (err) {
       const message = err.response?.data?.error || err.message;
       setError(message);
@@ -54,7 +55,7 @@ export const useEnergyLogs = () => {
     setError(null);
     try {
       const response = await apiClient.post("/logs/energy", logData);
-      const data = response.data.result;
+      const data = response.data;
 
       if (response.success) {
         setLogs((prevLogs) => {

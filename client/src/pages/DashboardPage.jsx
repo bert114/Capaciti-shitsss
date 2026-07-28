@@ -16,13 +16,12 @@ function DashboardPage() {
   const moodStability = useDashboardStore(
     (state) => state.data.moodStability?.trend,
   );
-
   const datasss = useDashboardStore((state) => state.data);
   const { isOpen, openModal, closeModal, toggleModal, activeModal } =
     useModal();
 
-  const { upsertLog } = useEnergyLogs();
-  const { insertInteraction } = useLogsInteraction();
+  const { upsertLog, loading: energyLoading } = useEnergyLogs();
+  const { insertInteraction, loading } = useLogsInteraction();
 
   useEffect(() => {
     //console.log(moodStability);
@@ -36,7 +35,6 @@ function DashboardPage() {
     <>
       <div className="dashboard-layout">
         {/* Fixed Top Header */}
-        <HeaderMain />
 
         <div className="dashboard-layout__body">
           {/* Sidebar */}
@@ -69,6 +67,8 @@ function DashboardPage() {
           closeModal={closeModal}
           upsertLog={upsertLog}
           insertInteraction={insertInteraction}
+          loading={loading}
+          energyLoading={energyLoading}
         />
       </div>
     </>

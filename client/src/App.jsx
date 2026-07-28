@@ -62,5 +62,10 @@ export default function App() {
 
   // if (!isLoaded || loading) return <LoadingSpinner />;
 
-  return <RouterProvider router={router} />;
+  return (
+    <>
+      <ToastNotification />
+      <RouterProvider router={router} />
+    </>
+  );
 }
