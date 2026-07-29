@@ -6,7 +6,8 @@ import {
 import { sendSuccess } from "../../../utils/response.js";
 import {
   fetchCurrentBattery,
-  logSocialInteraction,
+  fetchRecentSocialInteractions,
+  insertAndApplyChanges,
   updateUserBattery,
 } from "./service.js";
 
@@ -58,30 +59,12 @@ export const inserInteraction = async (req, res) => {
   try {
     const userId = req.user?.clerkId || req.auth?.userId;
 
-    const {
-      duration_minutes: durationMinutes,
-      relationship_category: relationshipCategory,
-      custom_name: customName,
-      drain_score: drainScore,
-    } = req.body;
-
-    const impactPoints = calculateImpactPoints(drainScore, durationMinutes);
-
-    await logSocialInteraction({
+    const userInteraction = await insertAndApplyChanges({
+      ...req.body,
       userId,
-      durationMinutes,
-      category: relationshipCategory,
-      customName,
-      drainScore,
     });
 
-    const currentBattery = await fetchCurrentBattery(userId);
-    const updatedBattery = calculateClampedBattery(
-      currentBattery,
-      impactPoints,
-    );
-
-    await updateUserBattery(userId, updatedBattery);
+    //
 
     return sendSuccess({
       res,
@@ -89,8 +72,7 @@ export const inserInteraction = async (req, res) => {
       success: true,
       message: "Interaction logged and battery updated successfully",
       result: {
-        newBattery: updatedBattery,
-        impactPoints,
+        battery: userInteraction.newBattery,
       },
     });
   } catch (error) {

@@ -1,30 +1,14 @@
 import { query } from "../../../config/db.js";
-
-export const logSocialInteraction = async ({
-  userId,
-  durationMinutes,
-  category,
-  customName,
-  drainScore,
-}) => {
-  const insertSql = `
-    INSERT INTO social_interactions (
-      user_id, 
-      duration_minutes, 
-      relationship_category, 
-      custom_name, 
-      drain_score, 
-      Date
-    )
-    VALUES ($1, $2, $3, $4, $5, CURRENT_TIMESTAMP)
-    RETURNING *;
-  `;
-
-  const duration = Number(durationMinutes) || DEFAULT_DURATION_MINUTES;
-  const score = Number(drainScore) || 0;
-
-  return query(insertSql, [userId, duration, category, customName, score]);
-};
+import {
+  calculateClampedBattery,
+  calculateImpactPoints,
+} from "../../../helper/energy.js";
+import {
+  getCurrentBurnoutStreak,
+  insertInteraction,
+  updateBurnoutMetrics,
+} from "./models.js";
+import { RECENT_INTERACTIONS_QUERY } from "./query.js";
 
 export const fetchCurrentBattery = async (userId) => {
   const fetchSql = `
@@ -44,6 +28,44 @@ export const fetchCurrentBattery = async (userId) => {
   return result.rows[0].current_battery;
 };
 
+export const insertAndApplyChanges = async (data) => {
+  const {
+    duration_minutes,
+    relationship_category,
+    custom_name,
+    drain_score,
+    userId,
+  } = data;
+
+  const result = await insertInteraction({
+    userId,
+    duration_minutes,
+    relationship_category,
+    custom_name,
+    drain_score,
+  });
+
+  const newBattery = await processBattery(
+    userId,
+    result.drain_score,
+    result.duration_minutes,
+  );
+
+  const burnoutState = await processBurnout(userId, result.drain_score);
+
+  await updateUserBattery(userId, newBattery);
+  await await updateBurnoutMetrics(
+    userId,
+    burnoutState.streak,
+    burnoutState.risk,
+  );
+
+  return {
+    message: "interaction inserted energy has changes",
+    newBattery,
+  };
+};
+
 export const updateUserBattery = async (userId, newBattery) => {
   const updateSql = `
     UPDATE energy_logs 
@@ -52,4 +74,49 @@ export const updateUserBattery = async (userId, newBattery) => {
   `;
 
   return query(updateSql, [newBattery, userId]);
+};
+
+export const fetchRecentSocialInteractions = async (userId, days = 7) => {
+  const queryParams = [userId, `${days} days`];
+
+  const { rows } = await query(RECENT_INTERACTIONS_QUERY, queryParams);
+
+  return rows;
+};
+
+export const saveInteraction = async (userId, days = 7) => {
+  const queryParams = [userId, `${days} days`];
+
+  const { rows } = await query(RECENT_INTERACTIONS_QUERY, queryParams);
+
+  return rows;
+};
+
+// battery
+export const processBattery = async (userId, score, min) => {
+  const currentBattery = await fetchCurrentBattery(userId);
+  const impactPoints = calculateImpactPoints(score, min);
+
+  return calculateClampedBattery(currentBattery, impactPoints);
+};
+
+// burnout
+export const processBurnout = async (userId, drainScore) => {
+  const currentStreak = await getCurrentBurnoutStreak(userId);
+
+  const streak = drainScore <= -3 ? currentStreak + 1 : 0;
+
+  let risk = "LOW";
+
+  if (streak >= 3) {
+    risk = "HIGH";
+  } else if (streak >= 1) {
+    risk = "MEDIUM";
+  }
+
+  return {
+    streak,
+    risk,
+    showRecoveryPrompt: drainScore <= -3,
+  };
 };
